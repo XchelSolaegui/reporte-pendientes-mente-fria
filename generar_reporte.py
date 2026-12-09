@@ -55,7 +55,7 @@ def main():
                 mov.append({"n": t["n"], "c": "Nuevo en la lista"})
             elif p["e"] != t["e"]:
                 mov.append({"n": t["n"], "c": f'{p["e"]} → {t["e"]}'})
-            elif p.get("x") != t.get("x") or p.get("d") != t.get("d"):
+            elif (p.get("x") or "") != (t.get("x") or "") or (p.get("d") or "") != (t.get("d") or ""):
                 mov.append({"n": t["n"], "c": "Nota actualizada"})
     data = {"items": T, "prev": prev, "mov": mov, "sheet": SHEET, "gid": GID, "nota": a.nota,
             "fecha": f"{DIAS[f.weekday()]} {f.day} de {MESES[f.month-1]} {f.year}"}
