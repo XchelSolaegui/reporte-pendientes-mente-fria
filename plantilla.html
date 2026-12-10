@@ -101,7 +101,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <button class="on" data-k="">Todos</button><button data-k="e">Estado</button><button data-k="g">Tema</button><button data-k="r">Responsable</button><button data-k="p">Prioridad</button></div></div>
 <div id="mx" aria-label="Matriz de pendientes"></div>
 <div class="leg" id="leg"></div>
-<div class="fig"><p class="mono">FIG. 01</p><p>Cada cuadro es un pendiente de la junta del 7 de diciembre, con color por estado. Elige una agrupación para reacomodarlos y toca un cuadro para ver su detalle.</p><p class="mono">Fuente: hoja «Pendientes con Rafa», n = <span id="nn"></span></p></div>
+<div class="fig"><p class="mono">FIG. 01</p><p>Cada cuadro es un pendiente con dirección (junta del 7 de diciembre y agregados después), con color por estado. Elige una agrupación para reacomodarlos y toca un cuadro para ver su detalle.</p><p class="mono">Fuente: hoja «Pendientes con Rafa», n = <span id="nn"></span></p></div>
 <a class="btn" href="#s5">Ver tabla completa ↓</a></div>
 </div>
 <div class="kpis" id="kpis"></div></section>
@@ -137,7 +137,7 @@ document.getElementById("dt").textContent=D.fecha;
 document.getElementById("nn").textContent=N;
 document.getElementById("fs").href=D.sheet;
 document.getElementById("h1").textContent=D.nota||`${S["Hecho"]} de ${N} cerradas${D.mov.length?", "+D.mov.length+" movimientos hoy":""}.`;
-document.getElementById("lead").textContent=`Cierre del ${D.fecha.toLowerCase()}. De los ${N} pendientes que salieron de la junta con Rafa, ${S["Hecho"]} ya están cerrados y ${S["En curso"]} avanzan. Queda${altaSin===1?"":"n"} ${altaSin} de prioridad alta sin arrancar y ${sinR} sin responsable, que necesita${sinR===1?"":"n"} decisión de dirección.`;
+document.getElementById("lead").textContent=`Cierre del ${D.fecha.toLowerCase()}. De los ${N} pendientes con dirección, ${S["Hecho"]} ya están cerrados y ${S["En curso"]} avanzan. Queda${altaSin===1?"":"n"} ${altaSin} de prioridad alta sin arrancar y ${sinR} sin responsable, que necesita${sinR===1?"":"n"} decisión de dirección.`;
 document.getElementById("leg").innerHTML=ES.filter(e=>S[e]).map(e=>`<span style="--c:${col(e)}">${e} · ${S[e]}</span>`).join("");
 /* KPIs */
 const delta=(now,f)=>{if(!P)return"";const was=f(P);const d=now-was;return d?`<span class="dl">${d>0?"↑":"↓"} ${Math.abs(d)} vs. cierre anterior</span>`:`<span class="dl" style="color:var(--mut)">sin cambio vs. cierre anterior</span>`};
