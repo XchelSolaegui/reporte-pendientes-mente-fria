@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Importaciones · Mente Fria</title>
+<meta name="claude:search" content="Avance de la consolidación de importaciones de saunas por fabricante: línea de tiempo al contenedor, decisiones pendientes, estado por fábrica, riesgos, inventario, un contenedor 40HQ dibujado y lleno por fabricante según volumen y estatus, y un diagrama de Gantt de entregas a la bodega y a destino final.">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5/400.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5/600.css" rel="stylesheet">
+<style>
+/* VOICE: cierre de operación para dirección, sobrio, editorial, cifras primero
+   IDEA: un tablero de piezas: cada pendiente es una ficha que se reacomoda según la pregunta
+   PICTURE: matriz de 42 cuadros a color por estado que se reagrupa animada; barras apiladas por tema y persona
+   COLOUR and TYPE: identidad mentefria.com: Aileron (Helvetica de respaldo), tinta #0E1013, blanco, niebla #F7F9FA, azul frío #5B9BD5, verde hecho, calor solo para bloqueado
+   LAYOUT: 1240px, nav en banda, hero dos columnas (titular | matriz), fila de 4 cifras, secciones numeradas, tabla al final */
+:root{color-scheme:light;--bg:#fff;--fog:#f7f9fa;--card:#fff;--ink:#0e1013;--mut:#0e10139e;--line:#d9dde2;--band:#2f6ea8;--ok:#2f8f5b;--cur:#5b9bd5;--pen:#8f96a0;--blk:#e05c45;--pos:#d9dde2;--shadow:0 4px 18px rgba(8,9,11,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 aileron,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:22px;height:64px;font-size:15px;white-space:nowrap}
+nav .br{display:flex;align-items:center;gap:14px}nav .br img{height:42px;width:auto;display:block}nav .br span{font-size:12px;font-weight:600;letter-spacing:1.44px;text-transform:uppercase;color:var(--mut);padding-left:14px;border-left:1px solid var(--line)}
+nav .secs{margin-left:auto;display:flex;gap:4px;align-items:center;overflow-x:auto}
+nav .secs a{text-decoration:none;width:30px;height:30px;border-radius:30px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+nav .secs a.on,nav .secs a:hover{background:var(--ink);color:#fff}
+nav .dt{color:var(--mut);font-size:14px}
+.mono{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.eb{font-size:12px;font-weight:600;letter-spacing:1.44px;text-transform:uppercase;color:var(--mut);margin:0 0 18px}
+.topb{background:var(--fog);border-bottom:1px solid var(--line)}.topb section{padding-bottom:48px}
+section{padding:64px 0 24px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+h1{font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:400;margin:0 0 28px;text-wrap:balance}
+.lead{border-top:2px solid var(--ink);padding-top:24px;font-size:20px;line-height:1.5;margin:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.mh b{font-weight:600;font-size:17px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:100px;overflow:hidden;flex-wrap:wrap;background:#fff}
+.seg button{font:inherit;font-size:15px;background:transparent;border:0;border-left:1px solid var(--ink);padding:9px 16px;min-height:42px;cursor:pointer;color:var(--ink)}
+.seg button:first-child{border-left:0}.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible,.sq:focus-visible,.chip:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+#mx{position:relative;transition:height .5s ease}
+.sq{position:absolute;left:0;top:0;border:0;padding:0;cursor:pointer;border-radius:2px;transition:transform .6s cubic-bezier(.6,0,.2,1),background .3s,opacity .3s}
+.sq:hover{filter:brightness(1.15)}
+.sq.dim{opacity:.18}
+.gl{position:absolute;left:0;font-size:14px;line-height:1.2;transition:transform .6s cubic-bezier(.6,0,.2,1),opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl i{font-style:normal;color:var(--mut);margin-left:6px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--c);border-radius:2px}
+.fig{margin:14px 0 0}.fig p{margin:4px 0;font-size:16px;color:var(--mut)}
+.btn{display:inline-block;margin-top:16px;border:1px solid var(--ink);border-radius:100px;padding:9px 18px;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.kpi{padding:22px 22px 16px;background:#fff;border-radius:.5rem;box-shadow:var(--shadow)}
+.kpi b{display:block;font-weight:400;font-size:clamp(48px,6vw,88px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpi p{margin:16px 0 4px;color:var(--mut);font-size:16px}
+.kpi .dl{font-size:14px;color:var(--band);font-weight:600}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;border-top:1px solid var(--line);padding-top:26px}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.8px;font-weight:400;margin:0;text-wrap:balance}
+.sh .sub{color:var(--mut);margin:12px 0 0}
+.bars{display:grid;gap:4px}
+.br2{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left;width:100%}
+.br2:hover .nm{text-decoration:underline}
+.nm{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{display:flex;height:20px;background:var(--fog);border-radius:3px;overflow:hidden}
+.trk i{display:block;height:100%;transition:width .6s}
+.pc{text-align:right;font-variant-numeric:tabular-nums;font-size:15px;color:var(--mut);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;padding:20px 22px;border-radius:.5rem;box-shadow:var(--shadow);border-top:4px solid var(--c,var(--cur))}
+.card h3{font-size:19px;font-weight:600;margin:6px 0 8px;line-height:1.3}
+.card p{margin:6px 0 0;font-size:16px;color:var(--mut)}.card p strong{color:var(--ink);font-weight:600}
+.card .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.mov{list-style:none;margin:0 0 28px;padding:0}
+.mov li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:baseline}
+.mov .ch{font-weight:600;color:var(--band);white-space:nowrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input{font:inherit;font-size:16px;padding:10px 16px;border:1px solid var(--ink);border-radius:100px;background:#fff;min-height:44px;flex:1 1 240px}
+.chip{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:100px;background:transparent;padding:8px 14px;min-height:40px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff}
+.flt{font-size:15px;color:var(--mut);margin:0 0 12px}.flt button{font:inherit;border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--band)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);padding:10px 10px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;color:var(--mut)}
+td .d{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;color:#fff;background:var(--c)}
+.pill.pe{color:var(--ink)}
+#dlg{position:fixed;inset:0;z-index:9;background:#0e101366;display:none;align-items:flex-end;justify-content:center;padding:16px}
+#dlg.open{display:flex}
+#dlg .bx{background:#fff;border-radius:.5rem .5rem 0 0;max-width:620px;width:100%;padding:26px 28px;border-top:6px solid var(--c);max-height:85vh;overflow:auto}
+#dlg h3{font-size:24px;font-weight:400;letter-spacing:-.02em;margin:8px 0 12px;line-height:1.2}
+#dlg dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:14px 0;font-size:15px}#dlg dt{color:var(--mut)}#dlg dd{margin:0}
+#dlg .x{float:right;font:inherit;font-size:22px;border:0;background:none;cursor:pointer;width:44px;height:44px;margin:-12px -12px 0 0}
+footer{padding:32px 0 56px;border-top:1px solid var(--line);margin-top:48px}
+@media(max-width:900px){.hero,.sh{grid-template-columns:1fr;gap:28px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}nav .dt{display:none}}
+@media(max-width:600px){nav .br span{display:none}nav .br img{height:24px}.br2{grid-template-columns:minmax(0,1fr) 54px}.br2 .trk{grid-column:1/-1;order:3}.kpi{padding:20px 12px 8px}.lead{font-size:18px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}#dlg dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sq,.gl,#mx,.trk i{transition:none}html{scroll-behavior:auto}}
+nav a.back{text-decoration:none;font-size:14px;border:1px solid var(--ink);border-radius:100px;padding:7px 14px}nav a.back:hover{background:var(--ink);color:#fff}
+.mq{background:#fff6d6;border-bottom:1px solid #e9d68a;font-size:15px}.mq .in{padding-top:10px;padding-bottom:10px;position:relative;padding-right:56px}.mq button{position:absolute;right:max(4vw,18px);top:2px;font:inherit;font-size:22px;border:0;background:none;cursor:pointer;width:40px;height:40px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:96px 22px 1fr;gap:12px;align-items:start;padding:0 0 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:106px;top:22px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::before{display:none}
+.tl .d{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;padding-top:1px}
+.tl .o{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#fff;position:relative;z-index:1}
+.tl li.done .o{background:var(--ink)}.tl li.now .o{background:var(--band);border-color:var(--band);box-shadow:0 0 0 5px #5b9bd533}.tl li.lim .o{border-color:var(--blk);background:var(--blk)}
+.tl b{display:block;font-weight:600}.tl span.s{color:var(--mut);font-size:15px}
+.dec{list-style:none;margin:0;padding:0;counter-reset:d}
+.dec li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.dec li::before{counter-increment:d;content:counter(d);width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600}
+.dec b{font-weight:600;display:block}.dec p{margin:4px 0 0;color:var(--mut);font-size:16px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--fog);border:1px solid var(--line);white-space:nowrap}
+.fab{display:grid;gap:0}
+.fr{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1.3fr) minmax(0,1.4fr) 110px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
+.fr:hover .fn{text-decoration:underline}.fr:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+.fr.hd{cursor:default;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--ink);padding:10px 0}
+.fn{font-weight:600;font-size:17px}.fn small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.stg i{height:12px;border-radius:2px;background:var(--fog);border:1px solid var(--line)}
+.stg i.y{background:var(--c);border-color:var(--c)}
+.stl{font-size:13px;color:var(--mut);margin-top:6px}
+.fp{font-size:15px;color:var(--mut)}
+.sem{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}.sem::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.rk{--c:var(--blk)}
+@media(max-width:900px){.fr{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.fr .c2{grid-column:1/-1;order:3}.fr .c3{grid-column:1/-1;order:4}.fr.hd{display:none}}
+@media(max-width:600px){.tl li{grid-template-columns:74px 22px 1fr}.tl li::before{left:84px}nav a.back{display:none}}
+.ctools{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.ctwrap{background:var(--fog);border-radius:.5rem;padding:18px 10px 6px}
+#ct{display:block;width:100%;height:auto}
+#ct text{font:13px aileron,Helvetica,Arial,sans-serif;fill:var(--ink)}#ct .big{font-size:15px;font-weight:600}#ct .mu{fill:#0e10139e}
+#ct .seg2{cursor:pointer}#ct .seg2:hover{filter:brightness(1.12)}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
+.fi{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start;padding:12px 14px;background:#fff;border-radius:.5rem;box-shadow:var(--shadow);font-size:15px}
+.fi .sw{width:14px;height:14px;border-radius:3px;margin-top:4px;background:var(--c)}.fi .sw.h{background:repeating-linear-gradient(45deg,var(--c) 0 3px,#fff 3px 6px)}.fi .sw.o{background:#fff;border:2px dashed var(--c)}
+.fi b{font-weight:600;display:block}.fi small{color:var(--mut);font-size:13px;display:block}.fi .v{font-variant-numeric:tabular-nums;font-weight:600}
+.fi.out{outline:2px dashed var(--blk)}
+.gwrap{overflow-x:auto}
+.gt{min-width:760px;position:relative}
+.grw{display:grid;grid-template-columns:150px 1fr;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.grw b{font-weight:600;font-size:15px}.grw b small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.gtr{position:relative;height:44px}
+.gtr i{position:absolute;top:12px;height:20px;border-radius:3px}
+.gtr i.f{background:#d9dde2}.gtr i.b{background:var(--cur)}.gtr i.m{background:var(--ink)}.gtr i.a{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 6px);border:1px solid var(--ink)}
+.gtr i.tent{opacity:.6;outline:1px dashed var(--ink);outline-offset:1px}
+.gtr .ap{position:absolute;top:12px;font-size:13px;color:var(--mut)}
+.gax{display:grid;grid-template-columns:150px 1fr;height:34px;border-bottom:1px solid var(--ink)}
+.gax div{position:relative}.gax span{position:absolute;bottom:6px;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gln{position:absolute;top:0;bottom:0;width:2px;pointer-events:none}
+.gln span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;background:#fff;padding:0 4px}
+.gt .lines{position:absolute;left:150px;right:0;top:34px;bottom:0;pointer-events:none}
+.leg span.x::before{display:none}
+@media(max-width:600px){.ctools .seg{width:100%}.ctools .seg button{flex:1 1 0;font-size:14px;padding:8px 10px}}
+</style></head><body>
+<nav><div class="in"><a class="br" href="index.html" style="text-decoration:none"><img src="data:image/svg+xml;base64,CiAgICAgICAgPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSIzMTYyLjM1NzE4NTgwODc3OTQiIGhlaWdodD0iMTQzMi41Mjc4ODk5ODExNjciIHZpZXdCb3g9IjAgMCAzMTYyLjM1NzE4NTgwODc3OTQgMTQzMi41Mjc4ODk5ODExNjciPgoJCQkKCQkJPGcgdHJhbnNmb3JtPSJzY2FsZSg4LjExNzg1OTI5MDQzODk2NikgdHJhbnNsYXRlKDEwLCAxMCkiPgoJCQkJPGRlZnMgaWQ9IlN2Z2pzRGVmczExMTYiLz48ZyBpZD0iU3ZnanNHMTExNyIgZmVhdHVyZUtleT0iT3ZOcUlGLTAiIHRyYW5zZm9ybT0ibWF0cml4KDEuNjY4NzY0ODkwNjQ5MzE0NCwwLDAsMS42Njg3NjQ4OTA2NDkzMTQ0LDIwNy41NjgzOTg1MzI0MjA5LC01LjMwMTUzNzIyNTg2NzM0MykiIGZpbGw9IiMwMDAiPjxwYXRoIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY2xhc3M9InN0MCIgZD0iTTYsNTcuN2MwLjksNC45LDUuNSwxNC44LDMuNSw5LjFjLTMuNC05LjctNC0xMy00LjItMjMuMkM1LjEsNDguNyw1LjEsNTIuNSw2LDU3Ljd6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdDAiIGQ9Ik05NCwzOS41YzAuMSwwLjIsMC4xLDAuNCwwLjIsMC42Qzk0LjEsMzkuOSw5NCwzOS43LDk0LDM5LjV6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdDAiIGQ9Ik05NC4yLDQwLjJjMC4xLDAuNCwwLjMsMC45LDAuNCwxLjNDOTQuNCw0MSw5NC4zLDQwLjYsOTQuMiw0MC4yeiIgc3R5bGU9ImZpbGw6ICMwMDAwMDA7Ii8+PHBhdGggeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0ic3QwIiBkPSJNNy44LDQ3LjhjMCwwLjEsMCwwLjIsMCwwLjNDNy45LDQ4LDcuOSw0Ny45LDcuOCw0Ny44TDcuOCw0Ny44eiIgc3R5bGU9ImZpbGw6ICMwMDAwMDA7Ii8+PHBhdGggeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0ic3QwIiBkPSJNNS4yLDQzLjRMNS4yLDQzLjRjMCwwLjEsMCwwLjEsMCwwLjJDNS4yLDQzLjUsNS4yLDQzLjQsNS4yLDQzLjR6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdDAiIGQ9Ik0xMS43LDYxLjFjLTEuMS00LTEuOC03LjktMi0xMS42QzkuOCw1My41LDEwLjUsNTcuNCwxMS43LDYxLjF6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdDAiIGQ9Ik01MC4yLDk0LjJjMS4yLDAuMSwyLjUsMC4xLDMuOCwwYy0wLjYsMC0xLjIsMC0xLjgsMGMwLjMsMCwwLjUsMCwwLjksMGMwLjYsMCwxLjIsMCwxLjgsMCAgYzAuNCwwLDAuOS0wLjEsMS4zLTAuMWMtMC40LDAtMC43LDAtMS4xLDBjLTEuNSwwLTIuOSwwLjEtNC4yLDAuMUM0OS45LDk0LjEsNDksOTQsNDgsOTMuOWMwLjYsMC4xLDEuMiwwLjIsMS44LDAuMyAgYy0wLjEsMC0wLjMsMC0wLjQsMGMwLjIsMCwwLjQsMCwwLjYsMEM1MC4xLDk0LjIsNTAuMSw5NC4yLDUwLjIsOTQuMkM1MC4xLDk0LjIsNTAuMSw5NC4yLDUwLjIsOTQuMnoiIHN0eWxlPSJmaWxsOiAjMDAwMDAwOyIvPjxwYXRoIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY2xhc3M9InN0MCIgZD0iTTkxLjgsNjguNWMtMS4zLDItMi4xLDMuNS0zLDVjMC41LTAuNywwLjktMS40LDEuMy0yQzkwLjgsNzAuNiw5MS4zLDY5LjYsOTEuOCw2OC41eiIgc3R5bGU9ImZpbGw6ICMwMDAwMDA7Ii8+PHBhdGggeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0ic3QwIiBkPSJNNjMuNyw5MmMtNSwxLjEtMTAuMiwxLjQtMTUuNCwwLjlDNTMuOSw5My43LDU5LDkzLjQsNjMuNyw5MnoiIHN0eWxlPSJmaWxsOiAjMDAwMDAwOyIvPjxwYXRoIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY2xhc3M9InN0MCIgZD0iTTkxLjIsNzUuMWM0LjEtNi42LDYuMy0xNC42LDUuOC0yNGMtMC41LTcuOC0wLjYtMC4yLTAuNyw0LjNjMC0wLjIsMC0wLjUsMC0wLjcgIGMwLjEtMi44LTAuMS01LjctMC42LTguNWMwLjEsMC45LDAuMywxLjgsMC40LDIuN2MwLjIsMS41LDAuMiwzLDAuMiw0LjVDOTYuMSw0Ny42LDk1LDQyLDkzLDM3LjFjMC40LDAuOCwwLjcsMS42LDEsMi40ICBjLTEuMi0zLjUtMi44LTYuNy00LjctOS41Yy00LjktNy40LTEyLjQtMTIuOC0yMi41LTE1LjNjNi43LDIuNiwxMi42LDUuOSwxNy40LDEwLjNjNy41LDguOSwxMS4xLDE3LjEsMTEuMiwyNi41ICBjLTAuMS0xLjEtMC4yLTIuMi0wLjQtMy42Yy0yLTE0LjEsMS4xLDYuMy0xLjQsMTZjLTAuNCwxLjUtMSwzLTEuNyw0LjVjMC4zLTAuNSwwLjYtMC45LDEtMS40aDBjMCwwLDAsMCwwLDBsMS4yLTIuMyAgYzEuMS0yLjEsMS43LTQuNiwyLjEtNy4zYy0wLjgsNy44LTMuNywxNC41LTguMiwyMC4xYzEuOC0yLjYsMy40LTUuNSw0LjQtOC42YzAsMCwwLDAuMSwwLDAuMWMwLjUtMS0wLjUsMC4zLTIsMi42ICBjLTAuOCwxLjQtMS42LDIuNy0yLjUsMy45Yy0wLjEsMC4xLTAuMiwwLjMtMC40LDAuNGMwLjYtMC44LDEuMS0xLjYsMS41LTIuNGMtMC43LDEtMS40LDIuMS0yLjIsMy4xQzc5LjksODQsNzIuNCw4OS42LDYzLjcsOTIgIGMyLjgtMC42LDUuNS0xLjUsOC0yLjZjLTEwLjIsNS4xLTIwLjksNS40LTMwLjUsMi4yYzIuMywwLjYsNC43LDEsNy4xLDEuM2MtMS4zLTAuMi0yLjYtMC40LTQtMC44Yy00LjItMS04LTIuNS0xMS40LTQuMyAgYy0wLjctMC40LTEuNS0wLjktMi4yLTEuNGMtNS4xLTMuNi05LjgtOC40LTEzLjgtMTRjLTEuMS0xLjYtMi0zLjQtMi45LTUuMUM5LjUsNTYuMSw5LjYsNDIuNSwxMy45LDI5YzAuNC0wLjksMC45LTEuOSwxLjQtMi44ICBjMC41LTAuOSwyLTMuMiwzLjYtNS40YzAuOS0wLjcsMS44LTEuNCwyLjktMi4xYy0wLjYsMC0xLjEsMC0xLjUsMC4xYzAsMCwwLDAsMCwwYzUuNy0xLjcsNi41LTEuNywzLjYtMi4zYzQuNC0wLjQsNi45LTMuNCw0LjYtMSAgYy0zLjQsMy40LDEuOS0wLjcsMy44LTIuMmMxLTAuNCwyLjItMC45LDIuNi0xLjNjMC4yLTAuMiwwLjQtMC4zLDAuNS0wLjVjMS40LDAuNiwyLjItMS40LDIuMy0zLjJjMi4yLTQuNi0wLjEtNS41LTMuMy01ICBjMCwwLDAsMCwwLDBjMCwwLDAsMCwwLDBDMzMuMiwzLjQsMzIsMy43LDMwLjksNGMtMC45LDAuMy0xLjgsMC41LTIuNSwxYy0zLDEuOS0xNC45LDEwLjgtMTEuNCwxMC4xYy0xLjEsMS0yLjMsMi4xLTIuNiwyLjUgIGMwLjEtMC4xLDAuMi0wLjIsMC4zLTAuMkMxNCwxOC4yLDEzLDE5LjIsMTIuNSwyMGMtNS44LDkuMy0wLjMsNC40LDIuNywwLjNjMC4yLTAuMSwwLjYtMC4xLDEtMC4zYzAuMSwwLDAuMSwwLDAuMi0wLjEgIGMtMC4xLDAuMS0wLjIsMC4xLTAuMywwLjJjLTMuMywzLjctNy42LDExLjQtMTAsMTdjMC41LTIuNCwxLTQuNywxLjQtNy4zQzEuNyw0MC4xLDMuOSw1MS4xLDYuNyw2Mi4xQzQuOCw1NCw0LjQsNTEuNyw1LjIsNDMuNCAgYzAuMS0xLjQsMC4zLTIuOCwwLjUtNGM1LjYtNS4xLDIuNy05LjgsMTEuNi0xNy40QzExLjMsMzEsOSwzOS45LDkuNyw0OS42Yy0wLjMtNi43LDEtMTMuNiw0LjEtMjAuNWMtNCwxMS44LTQuNiwyNC41LTAuOSwzNS42ICBjLTAuNS0xLjItMC45LTIuMy0xLjMtMy41YzAuNSwxLjksMS4xLDMuOCwxLjgsNS44Yy0wLjMtMC41LTAuNS0wLjktMC44LTEuNGwyLjMsNC45YzEsMi4xLDIuMSw0LjEsMy40LDUuOSAgYy0wLjctMC45LTEuNC0xLjgtMi4yLTIuN2MyLjQsMy40LDQuMiw1LjYsNi4yLDcuNmMxLjQsMS41LDIuOCwyLjgsNC4zLDRjMC43LDAuNiwxLjQsMS4xLDIuMiwxLjhjOC42LDUuMywxNy4xLDguNCwyNS44LDguMyAgYy02LjgsMC40LTEzLjUtMC45LTIwLjQtNC41QzExLjUsNzguOSw0LjksNTMuOSwxMS44LDMwLjJjLTMsMTAuMS0zLjksMTQuMS0yLjUsMjQuN2MxLjgsMTQuMi0xLTMtMS40LTYuOGMwLjYsOS44LDIuOSwxOCw2LjQsMjQuNiAgYy0wLjYtMC45LTEuMi0xLjgtMS43LTIuNkM5LjQsNjMuNSw3LjcsNTYsNy43LDQ3LjhjMC4xLTcuNyw0LjMtMTcuOS0wLjEtNy44bDAsMGMwLDAsMCwwLDAsMGMwLDAsMCwwLDAsMGgwYzAsMCwwLDAsMCwwICBjLTIuNCwyLjgtMi4yLDkuNS0xLjcsMTIuOWMxLjYsMTIuMyw3LDIwLjgsMTEuMSwyNS43YzMuMiw0LjMsNyw3LjgsMTEuMiwxMC41Yy0zLjUtMi4xLTYuNi00LjUtOS44LThjLTEuOS0yLTguMS0xMS40LTcuNy0xMC40ICBjNC4zLDEyLjQsMTcuMSwyMS43LDI5LjYsMjQuN2MyMC4yLDQuOSwzOS40LTIuMSw0OS43LTE4LjJDOTAuNCw3Ni41LDkwLjgsNzUuOCw5MS4yLDc1LjF6IE0yNi45LDEzLjdjLTAuMiwwLjItMC41LDAuNC0wLjgsMC41ICBDMjYuNCwxNCwyNi42LDEzLjksMjYuOSwxMy43eiBNMjguOCwxMi4xQzI4LjgsMTIsMjguOCwxMiwyOC44LDEyLjFDMjguOCwxMiwyOC44LDEyLjEsMjguOCwxMi4xQzI4LjgsMTIuMSwyOC44LDEyLjEsMjguOCwxMi4xeiAgIE0yNCwxMS4zQzIyLjMsOS45LDI4LDguOCwyNCwxMS4zTDI0LDExLjN6IE0zNS41LDExLjJDMzcsOS45LDM2LjIsMTEuMSwzNS41LDExLjJMMzUuNSwxMS4yeiBNMTQsMjguNkwxNCwyOC42ICBDMTQsMjguNiwxNCwyOC42LDE0LDI4LjZDMTQsMjguNiwxNCwyOC42LDE0LDI4LjZ6IE04NC4yLDc5LjdjMC41LTAuNiwxLTEuMSwxLjQtMS42Yy0xLjUsMi0yLjksMy43LTMuOSw0LjYgIGMtMC4zLDAuMy0wLjYsMC41LTAuOSwwLjhDODEuMyw4Mi44LDgyLjQsODEuNiw4NC4yLDc5Ljd6IE00OS40LDk0LjFjLTQuNy0wLjMtOS0xLjQtMTMuMi0zLjNjMy44LDEuNiw3LjcsMi42LDExLjgsMyAgYy0zLjctMC42LTcuNC0xLjgtMTAuOC0zLjVjMC45LDAuMywxLjgsMC42LDIuNywwLjljNC45LDEuOCwxMC4xLDIuOCwxNS4yLDIuOGMwLjQsMCwwLjgsMCwxLjEsMGMwLDAsMCwwLTAuMSwwYzAuMSwwLDAuMywwLDAuNCwwICBjMC4zLDAsMC42LDAsMC44LDBjLTAuOCwwLjEtMS43LDAuMS0yLjUsMC4xYy0wLjMsMC0wLjYsMC0wLjksMGMxLjIsMCwyLjQtMC4xLDMuNi0wLjJjMS4xLDAsMi0wLjEsMi44LTAuMSAgYy0zLjQsMC42LTYuOCwwLjctMTAuMSwwLjNjMCwwLTAuMSwwLTAuMSwwQzQ2LjUsOTQuMiw0Ny4yLDk0LjIsNDkuNCw5NC4xeiBNNjkuMyw5MS44YzAuMSwwLDAuMi0wLjEsMC40LTAuMSAgYy0wLjMsMC4xLTAuNiwwLjItMC45LDAuM0M2OSw5MS45LDY5LjEsOTEuOSw2OS4zLDkxLjh6IE04Myw4NC42Yy0xLjUsMS41LTMuMSwyLjgtNC43LDRjLTQuOSwzLjMtMTAuOCw1LjYtMTcuNiw2LjUgIEM1NS4yLDk1LjgsNTAsOTUuNyw0NSw5NC44QzU4LjQsOTcsNzIuOCw5My4zLDgzLDg0LjZ6IE03LjIsNDkuMWMwLDEuMiwwLjEsMi41LDAuMywzLjlDOCw1Ny43LDksNjIsMTAuMyw2NiAgQzguMSw2MS4zLDcuMSw1Ni41LDcuMiw0OS4xeiBNNTEsOTZjOS41LDAuNCwxOS0yLjEsMjctNy4yQzcwLjUsOTQuMSw2MS40LDk2LjcsNTEsOTZ6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48cGF0aCB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdDAiIGQ9Ik05NS4yLDQ0LjFjMCwwLjEsMC4xLDAuMywwLjEsMC40Qzk1LjMsNDQuMyw5NS4zLDQ0LjIsOTUuMiw0NC4xeiIgc3R5bGU9ImZpbGw6ICMwMDAwMDA7Ii8+PHBhdGggeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBjbGFzcz0ic3QwIiBkPSJNOTUuMyw0NC41YzAuMSwwLjYsMC4yLDEuMSwwLjMsMS43Qzk1LjYsNDUuNiw5NS40LDQ1LDk1LjMsNDQuNXoiIHN0eWxlPSJmaWxsOiAjMDAwMDAwOyIvPjxwYXRoIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgY2xhc3M9InN0MCIgZD0iTTk0LjYsNDEuNWMwLjIsMC45LDAuNSwxLjcsMC43LDIuNkM5NSw0My4yLDk0LjgsNDIuMyw5NC42LDQxLjV6IiBzdHlsZT0iZmlsbDogIzAwMDAwMDsiLz48L2c+PGcgaWQ9IlN2Z2pzRzExMTgiIGZlYXR1cmVLZXk9IjFjSzNzWC0wIiB0cmFuc2Zvcm09Im1hdHJpeCgyLjg3OTgwNDk3ODM4NTUxOCwwLDAsMi44Nzk4MDQ5NzgzODU1MTgsLTQuMjA0NTE1NzIxNTk4MjAzLC0xMC4yNDIwOTgzMjA0MDA4NTMpIiBmaWxsPSIjMDAwIj48cGF0aCBkPSJNMTUuMjIgMjAgbC0xLjg4IDAgbDAgLTguNDggYzAgLTAuNDIgMC4wNCAtMi4yNCAwLjA0IC0zLjU4IGwtMC4wNCAwIGwtNC4wNCAxMi4wNiBsLTEuOTIgMCBsLTQuMDQgLTEyLjA0IGwtMC4wNCAwIGMwIDEuMzIgMC4wNCAzLjE0IDAuMDQgMy41NiBsMCA4LjQ4IGwtMS44OCAwIGwwIC0xNC4zNiBsMi43OCAwIGw0LjEgMTIuMTQgbDAuMDQgMCBsNC4wOCAtMTIuMTQgbDIuNzYgMCBsMCAxNC4zNiB6IE0yOC45OCAxOC4yOCBsMCAxLjcyIGwtMTAuNiAwIGwwIC0xNC4zNiBsMTAuNDYgMCBsMCAxLjcyIGwtOC41MiAwIGwwIDQuNCBsNy44NiAwIGwwIDEuNzIgbC03Ljg2IDAgbDAgNC44IGw4LjY2IDAgeiBNNDEuMDQgMTcuMjQwMDAwMDAwMDAwMDAyIGwwIC0xMS42IGwxLjg4IDAgbDAgMTQuMzYgbC0yLjE4IDAgbC03LjMgLTExLjYgbC0wLjA0IDAgbDAgMTEuNiBsLTEuODggMCBsMCAtMTQuMzYgbDIuMyAwIGw3LjE4IDExLjYgbDAuMDQgMCB6IE00NC43MiA3LjM1OTk5OTk5OTk5OTk5OSBsMCAtMS43MiBsMTEuNjYgMCBsMCAxLjcyIGwtNC44NiAwIGwwIDEyLjY0IGwtMS45NCAwIGwwIC0xMi42NCBsLTQuODYgMCB6IE02OC45Nzk5OTk5OTk5OTk5OSAxOC4yOCBsMCAxLjcyIGwtMTAuNiAwIGwwIC0xNC4zNiBsMTAuNDYgMCBsMCAxLjcyIGwtOC41MiAwIGwwIDQuNCBsNy44NiAwIGwwIDEuNzIgbC03Ljg2IDAgbDAgNC44IGw4LjY2IDAgeiIvPjwvZz48ZyBpZD0iU3ZnanNHMTExOSIgZmVhdHVyZUtleT0iMWNLM3NYLTEiIHRyYW5zZm9ybT0ibWF0cml4KDQuNDYxNzgxNDY1Njg3ODk3LDAsMCw0LjQ2MTc4MTQ2NTY4Nzg5NywtNy42NzQyNjQyNDg2MzU3NzUsMzEuODM1NTUzMTI5MjMyMzUyKSIgZmlsbD0iIzAwMCI+PHBhdGggZD0iTTMuNjYgMTMuNDggbDAgNi41MiBsLTEuOTQgMCBsMCAtMTQuMzYgbDkuOTQgMCBsMCAxLjcyIGwtOCAwIGwwIDQuNCBsNy4wNCAwIGwwIDEuNzIgbC03LjA0IDAgeiBNMTUuOTIwMDAwMDAwMDAwMDAyIDEzLjg0IGwwIDYuMTYgbC0xLjk0IDAgbDAgLTE0LjM2IGw2LjY0IDAgYzIuMzYgMCA0LjcyIDAuODIgNC43MiAzLjg2IGMwIDIuMTIgLTEuMDggMi45IC0yIDMuNDQgYzAuODIgMC4zNCAxLjY0IDAuNyAxLjcyIDIuNyBsMC4xMiAyLjYgYzAuMDIgMC44IDAuMTIgMS4xIDAuNzIgMS40NCBsMCAwLjMyIGwtMi4zOCAwIGMtMC4yOCAtMC44OCAtMC4zNCAtMy4wNiAtMC4zNCAtMy42IGMwIC0xLjE4IC0wLjI0IC0yLjU2IC0yLjU2IC0yLjU2IGwtNC43IDAgeiBNMTUuOTIwMDAwMDAwMDAwMDAyIDcuMzAwMDAwMDAwMDAwMDAxIGwwIDQuODggbDQuNSAwIGMxLjQyIDAgMi45MiAtMC4zNiAyLjkyIC0yLjQ4IGMwIC0yLjIyIC0xLjYyIC0yLjQgLTIuNTggLTIuNCBsLTQuODQgMCB6IE0zMC40MiA1LjY0MDAwMDAwMDAwMDAwMSBsMCAxNC4zNiBsLTEuOTQgMCBsMCAtMTQuMzYgbDEuOTQgMCB6IE00MS43NiAxNS44MiBsLTUuNzYgMCBsLTEuNSA0LjE4IGwtMiAwIGw1LjQgLTE0LjM2IGwyLjIgMCBsNS4yIDE0LjM2IGwtMi4xMiAwIHogTTM2LjYgMTQuMSBsNC40NiAwIGwtMi4xMiAtNi4zMiBsLTAuMDQgMCB6Ii8+PC9nPjxnIGlkPSJTdmdqc0cxMTIwIiBmZWF0dXJlS2V5PSJyR254Z1AtMCIgdHJhbnNmb3JtPSJtYXRyaXgoMC41OTcyMDY0NzM2MTQ0NDYsMCwwLDAuNTk3MjA2NDczNjE0NDQ2LDE4LjEyODA3ODQ1NDU0ODczLDEzNy44NTg2OTQwOTY4Njg1MykiIGZpbGw9IiMwMDAiPjxwYXRoIGQ9Ik0xNS4yMiAyMCBsLTEuODggMCBsMCAtOC40OCBjMCAtMC40MiAwLjA0IC0yLjI0IDAuMDQgLTMuNTggbC0wLjA0IDAgbC00LjA0IDEyLjA2IGwtMS45MiAwIGwtNC4wNCAtMTIuMDQgbC0wLjA0IDAgYzAgMS4zMiAwLjA0IDMuMTQgMC4wNCAzLjU2IGwwIDguNDggbC0xLjg4IDAgbDAgLTE0LjM2IGwyLjc4IDAgbDQuMSAxMi4xNCBsMC4wNCAwIGw0LjA4IC0xMi4xNCBsMi43NiAwIGwwIDE0LjM2IHogTTI3LjA4NDAwMDAwMDAwMDAwMyA1LjY0MDAwMDAwMDAwMDAwMSBsMCAxNC4zNiBsLTEuOTQgMCBsMCAtMTQuMzYgbDEuOTQgMCB6IE00Ni41ODggMTcuMjQwMDAwMDAwMDAwMDAyIGwwIC0xMS42IGwxLjg4IDAgbDAgMTQuMzYgbC0yLjE4IDAgbC03LjMgLTExLjYgbC0wLjA0IDAgbDAgMTEuNiBsLTEuODggMCBsMCAtMTQuMzYgbDIuMyAwIGw3LjE4IDExLjYgbDAuMDQgMCB6IE01OC4yNzIgMjAgbDAgLTE0LjM2IGw1LjgyIDAgYzMuNzQgMCA2LjA0IDIuODQgNi4wNCA2Ljk4IGMwIDMuMjIgLTEuNCA3LjM4IC02LjEyIDcuMzggbC01Ljc0IDAgeiBNNjAuMjEyIDcuMzAwMDAwMDAwMDAwMDAxIGwwIDExLjA0IGwzLjc2IDAgYzIuNTIgMCA0LjE2IC0xLjk4IDQuMTYgLTUuNiBzLTEuNjYgLTUuNDQgLTQuMyAtNS40NCBsLTMuNjIgMCB6IE0xMDIuNzYgMTIuODIgYzAgLTMuMzggLTEuODggLTUuODQgLTUgLTUuODQgcy01IDIuNDYgLTUgNS44NCBzMS44OCA1Ljg0IDUgNS44NCBzNSAtMi40NiA1IC01Ljg0IHogTTEwNC43NiAxMi44MiBjMCAzLjEgLTEuNjQgNy41NiAtNyA3LjU2IHMtNyAtNC40NiAtNyAtNy41NiBzMS42NCAtNy41NiA3IC03LjU2IHM3IDQuNDYgNyA3LjU2IHogTTExOC45MDQwMDAwMDAwMDAwMSAxNy44OCBsNC4wNiAtMTIuMjQgbDIuMTggMCBsLTUuMjQgMTQuMzYgbC0yLjA2IDAgbC01LjI0IC0xNC4zNiBsMi4xNiAwIGw0LjEgMTIuMjQgbDAuMDQgMCB6IE0xNDQuNTI4IDE4LjI4IGwwIDEuNzIgbC0xMC42IDAgbDAgLTE0LjM2IGwxMC40NiAwIGwwIDEuNzIgbC04LjUyIDAgbDAgNC40IGw3Ljg2IDAgbDAgMS43MiBsLTcuODYgMCBsMCA0LjggbDguNjYgMCB6IE0xNTUuOTExOTk5OTk5OTk5OTggMTMuODQgbDAgNi4xNiBsLTEuOTQgMCBsMCAtMTQuMzYgbDYuNjQgMCBjMi4zNiAwIDQuNzIgMC44MiA0LjcyIDMuODYgYzAgMi4xMiAtMS4wOCAyLjkgLTIgMy40NCBjMC44MiAwLjM0IDEuNjQgMC43IDEuNzIgMi43IGwwLjEyIDIuNiBjMC4wMiAwLjggMC4xMiAxLjEgMC43MiAxLjQ0IGwwIDAuMzIgbC0yLjM4IDAgYy0wLjI4IC0wLjg4IC0wLjM0IC0zLjA2IC0wLjM0IC0zLjYgYzAgLTEuMTggLTAuMjQgLTIuNTYgLTIuNTYgLTIuNTYgbC00LjcgMCB6IE0xNTUuOTExOTk5OTk5OTk5OTggNy4zMDAwMDAwMDAwMDAwMDEgbDAgNC44OCBsNC41IDAgYzEuNDIgMCAyLjkyIC0wLjM2IDIuOTIgLTIuNDggYzAgLTIuMjIgLTEuNjIgLTIuNCAtMi41OCAtMi40IGwtNC44NCAwIHogTTE4OC45NTk5OTk5OTk5OTk5NSA3LjMwMDAwMDAwMDAwMDAwMSBsMCA0LjQyIGwzLjUgMCBjMS44NiAwIDMgLTAuNTYgMyAtMi4zMiBjMCAtMS4zNCAtMC44MiAtMi4xIC0yLjk4IC0yLjEgbC0zLjUyIDAgeiBNMTg3LjAxOTk5OTk5OTk5OTk1IDIwIGwwIC0xNC4zNiBsNi4zMiAwIGMyLjY4IDAgNC4wNiAxLjY2IDQuMDYgMy42MiBjMCAwLjk0IC0wLjM0IDIuMjYgLTEuOTIgMyBjMC45NCAwLjM4IDIuNiAxLjA0IDIuNiAzLjUgYzAgMi4zIC0xLjcgNC4yNCAtNC44OCA0LjI0IGwtNi4xOCAwIHogTTE4OC45NTk5OTk5OTk5OTk5NSAxMy4zIGwwIDUuMDQgbDQuMTQgMCBjMi4wMiAwIDMuMDQgLTEuMDIgMy4wNCAtMi42MiBjMCAtMi4wMiAtMS43OCAtMi40MiAtMy4zNiAtMi40MiBsLTMuODIgMCB6IE0yMTguMzIzOTk5OTk5OTk5OTYgMTIuODIgYzAgLTMuMzggLTEuODggLTUuODQgLTUgLTUuODQgcy01IDIuNDYgLTUgNS44NCBzMS44OCA1Ljg0IDUgNS44NCBzNSAtMi40NiA1IC01Ljg0IHogTTIyMC4zMjM5OTk5OTk5OTk5NiAxMi44MiBjMCAzLjEgLTEuNjQgNy41NiAtNyA3LjU2IHMtNyAtNC40NiAtNyAtNy41NiBzMS42NCAtNy41NiA3IC03LjU2IHM3IDQuNDYgNyA3LjU2IHogTTIyOS4zODc5OTk5OTk5OTk5OCAyMCBsMCAtMTQuMzYgbDUuODIgMCBjMy43NCAwIDYuMDQgMi44NCA2LjA0IDYuOTggYzAgMy4yMiAtMS40IDcuMzggLTYuMTIgNy4zOCBsLTUuNzQgMCB6IE0yMzEuMzI3OTk5OTk5OTk5OTcgNy4zMDAwMDAwMDAwMDAwMDEgbDAgMTEuMDQgbDMuNzYgMCBjMi41MiAwIDQuMTYgLTEuOTggNC4xNiAtNS42IHMtMS42NiAtNS40NCAtNC4zIC01LjQ0IGwtMy42MiAwIHogTTI1Ni41MTE5OTk5OTk5OTk5NCAxNC4yMTk5OTk5OTk5OTk5OTkgbDAgNS43OCBsLTEuOTQgMCBsMCAtNS43OCBsLTUuNDIgLTguNTggbDIuMjYgMCBsNC4xMiA2LjkgbDQuMTIgLTYuOSBsMi4yOCAwIHoiLz48L2c+CgkJCTwvZz4KCQk8L3N2Zz4KCQ==" alt="Mente Fria"><span>Importaciones</span></a>
+<div class="secs" id="secs"><a href="#s1" class="on">01</a><a href="#s2">02</a><a href="#s3">03</a><a href="#s4">04</a><a href="#s5">05</a><a href="#s6">06</a><a href="#s7">07</a></div><a class="back" href="index.html">← Cierre de pendientes</a></div></nav>
+<div class="topb"><div class="in">
+<section id="s1"><div class="hero">
+<div><p class="eb">01 — Consolidación de importaciones · saunas</p><h1 id="h1"></h1><p class="lead" id="lead"></p></div>
+<div><div class="mh"><b>Camino al contenedor</b><span class="mono" id="hoy"></span></div>
+<ol class="tl" id="tl"></ol>
+<div class="fig"><p class="mono">FIG. 01</p><p>Un solo contenedor 40HQ desde la bodega de Eric en Shenzhen, entrega DDP en la bodega de Toluca. Si una fábrica no entrega antes del 31, su carga se queda fuera o Eric cobra el espacio vacío.</p></div></div>
+</div>
+<div class="kpis" id="kpis"></div></section>
+</div></div>
+<main class="in">
+<section id="s2"><div class="sh"><div><p class="eb">02 — Decisiones de Rafa</p><h2>5 respuestas que destraban el embarque.</h2><p class="sub">Cada una frena a una fábrica. Conforme se respondan pasan a resueltas.</p></div><ol class="dec" id="dec"></ol></div></section>
+<section id="s3"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">03 — Avance por fabricante</p><h2 id="h2f"></h2></div></div>
+<div class="tools" style="margin-top:24px" id="fch"></div>
+<div class="fab" id="fab" role="table" aria-label="Avance por fabricante"></div>
+<div class="leg" id="leg"></div></section>
+<section id="s4"><div class="sh"><div><p class="eb">04 — Riesgos</p><h2>Lo que puede dejar carga fuera.</h2></div><div class="cards" id="rsk"></div></div></section>
+<section id="s5"><div class="sh"><div><p class="eb">05 — Saunas vendidas contra pedidas</p><h2>11 saunas libres de 27 por llegar.</h2><p class="sub">Por llegar, comprometidas con clientes y libres. Lo negativo es venta sin pedido.</p></div><div><div class="bars" id="inv"></div>
+<p class="sub" style="margin-top:18px">Al ERP le faltan 12 de las saunas pedidas; falta decidir si se dan de alta.</p></div></div></section>
+<section id="s6"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">06 — Espacio en el contenedor 40HQ</p><h2 id="h2a"></h2><p class="sub" id="suba"></p></div></div>
+<div class="ctools"><div class="seg" id="aseg" role="group" aria-label="Medir por"><button class="on" data-k="vol">Por volumen (CBM)</button><button data-k="lar">Por largo (cajas paradas)</button></div><div class="seg" id="sseg" role="group" aria-label="Escenario"><button class="on" data-k="all">Con las 3 nuevas de Sipher</button><button data-k="sin">Sin ellas</button></div></div>
+<div class="ctwrap"><svg id="ct" role="img" aria-label="Contenedor 40HQ lleno por fabricante"></svg></div>
+<div class="leg" id="stleg"></div>
+<div class="flist" id="flist"></div></section>
+<section id="s7"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">07 — Fechas de entrega por proveedor</p><h2 id="h2g"></h2><p class="sub">De la fábrica a la bodega de Eric en Shenzhen, y de ahí por barco a la bodega de Toluca.</p></div></div>
+<div class="ctools"><div class="seg" id="gseg" role="group" aria-label="Horizonte"><button class="on" data-k="E">Hasta la bodega de Eric</button><button data-k="T">Hasta Toluca</button></div></div>
+<div class="gwrap"><div class="gt" id="gt"></div></div><div class="leg" id="gleg"></div></section>
+<footer><p class="mono">Fuente: corte de importación de saunas que prepara Xchel (Operaciones) y hoja «Proveedores MF Sauna China» (pestañas Calendario entregas y Acomodo 40HQ; medidas de AMHUS, Sansheng, Hachillspa, Alphasauna, Sipher y Mexda son estimadas hasta tener su packing list). <a href="index.html">Volver al cierre de pendientes</a></p></footer>
+</main>
+<div id="dlg" role="dialog" aria-modal="true"><div class="bx" id="bx"></div></div>
+<script>
+{
+const D=/*IMP*/null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ET=["En producción","Lista / empacada","Recolección programada","En bodega de Eric","Embarcada"];
+const SC={ok:"var(--ok)",at:"#d9a21b",rg:"var(--blk)",ap:"var(--pen)"};
+const SN={ok:"A tiempo",at:"Por confirmar",rg:"En riesgo",ap:"Va aparte"};
+const F=D.fabricas,ent=F.filter(f=>f.sem!=="ap"),enB=ent.filter(f=>f.etapa>=3).length;
+const dias=Math.round((new Date(D.limite)-new Date(D.corte))/864e5);
+const $=id=>document.getElementById(id);
+$("hoy").textContent="Corte "+D.corteTxt;
+$("h1").textContent=`${enB} de ${ent.length} fábricas ya en la bodega de Eric.`;
+const rg=ent.filter(f=>f.sem==="rg").length,at=ent.filter(f=>f.sem==="at").length;
+$("lead").textContent=`Faltan ${dias} días para la fecha límite del 31 de diciembre. ${ent.filter(f=>f.sem==="ok").length} fábricas van a tiempo, ${at} tienen fecha por confirmar y ${rg} están en riesgo de no llegar. Rafa tiene ${D.decisiones.length} decisiones abiertas que destraban el embarque.`;
+$("tl").innerHTML=D.hitos.map(h=>`<li class="${h.c||""}"><span class="d">${esc(h.f)}</span><span class="o"></span><div><b>${esc(h.t)}</b><span class="s">${esc(h.s)}</span></div></li>`).join("");
+const K=[[enB+"/"+ent.length,"fábricas con carga en la bodega de Eric"],[dias,"días para la fecha límite (31 dic)"],["~"+D.cbm,"CBM libres en el contenedor"],[D.decisiones.length,"decisiones de Rafa abiertas"]];
+$("kpis").innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><p>${k[1]}</p></div>`).join("");
+$("dec").innerHTML=D.decisiones.map(d=>`<li><div><b>${esc(d.t)}</b><p>${esc(d.d)}</p></div><span class="tag">${esc(d.f)}</span></li>`).join("");
+$("h2f").textContent=`${ent.filter(f=>f.sem==="ok").length} a tiempo, ${at} por confirmar, ${rg} en riesgo.`;
+let flt="";
+const chips=[["","Todas"],["ok","A tiempo"],["at","Por confirmar"],["rg","En riesgo"],["ap","Va aparte"]];
+$("fch").innerHTML=chips.map(c=>`<button class="chip${c[0]===flt?" on":""}" data-s="${c[0]}">${c[1]} · ${c[0]?F.filter(f=>f.sem===c[0]).length:F.length}</button>`).join("");
+$("fch").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;flt=b.dataset.s;$("fch").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));draw()});
+const ord={rg:0,at:1,ok:2,ap:3};
+function draw(){const L=F.filter(f=>!flt||f.sem===flt).sort((a,b)=>ord[a.sem]-ord[b.sem]||b.etapa-a.etapa);
+ $("fab").innerHTML=`<div class="fr hd" role="row"><span>Fabricante</span><span>Etapa</span><span>Lo que falta</span><span>Estado</span></div>`+L.map((f,i)=>`<button class="fr" role="row" data-i="${F.indexOf(f)}" style="--c:${SC[f.sem]}"><span class="fn">${esc(f.n)}<small>${esc(f.q)}</small></span><span class="c2"><span class="stg">${ET.map((e,j)=>`<i class="${f.sem!=="ap"&&j<=f.etapa?"y":""}" title="${e}"></i>`).join("")}</span><span class="stl">${f.sem==="ap"?"Fuera de este contenedor":esc(ET[f.etapa])}${f.fecha?" · "+esc(f.fecha):""}</span></span><span class="c3 fp">${esc(f.p)}</span><span class="sem">${SN[f.sem]}</span></button>`).join("")}
+draw();
+$("fab").addEventListener("click",e=>{const b=e.target.closest(".fr[data-i]");if(b)show(F[+b.dataset.i])});
+$("leg").innerHTML=ET.map((e,i)=>`<span style="--c:var(--ink)">${i+1}. ${e}</span>`).join("");
+$("rsk").innerHTML=D.riesgos.map(r=>`<div class="card rk"><div class="top"><span>Riesgo</span></div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div>`).join("");
+const mx=Math.max(...D.inv.map(r=>r.por));
+$("inv").innerHTML=`<div class="fr hd" style="grid-template-columns:minmax(0,160px) 1fr 70px 70px 70px;cursor:default"><span>Equipo</span><span></span><span>Por llegar</span><span>Vendidas</span><span>Libres</span></div>`+D.inv.map(r=>`<div class="fr" style="grid-template-columns:minmax(0,160px) 1fr 70px 70px 70px;cursor:default"><span class="fn">${esc(r.n)}</span><span class="trk" style="display:flex;height:20px;background:var(--fog);border-radius:3px;overflow:hidden"><i style="width:${100*Math.min(r.com,r.por)/mx}%;background:var(--cur)"></i><i style="width:${100*Math.max(r.por-r.com,0)/mx}%;background:var(--ok)"></i></span><span class="pc">${r.por}</span><span class="pc">${r.com}</span><span class="pc" style="color:${r.por-r.com<0?"var(--blk)":"inherit"};font-weight:600">${r.por-r.com}</span></div>`).join("");
+
+/* 06 contenedor */
+const CT=D.ct,SL={bodega:"En bodega de Eric",firme:"Fecha firme",tent:"Tentativa",orden:"Sin orden ni fecha"};
+let mode="vol",scen="all";
+function ctDraw(){
+ const fabs=CT.fabs.filter(f=>scen==="all"||f.st!=="orden");
+ const cap=mode==="vol"?CT.cbm:CT.largo,unit=mode==="vol"?"CBM":"m";
+ const val=f=>f.cajas.reduce((a,c)=>a+(mode==="vol"?c[2]:c[1]),0);
+ const used=fabs.reduce((a,f)=>a+val(f),0),pct=100*used/cap;
+ const svg=$("ct"),W=Math.max(svg.clientWidth,600),H=Math.round(W*.36);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const dx=W*.07,dy=H*.18,x0=20,y0=dy+26,Lt=W-x0-dx-30,h=H-y0-34,den=Math.max(cap,used+(used>cap?.6:0));
+ const sx=v=>Lt*v/den,L=sx(cap);let x=x0,parts=[],lab=[];
+ const pat=`<defs>${fabs.map((f,i)=>`<pattern id="h${i}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${f.c}"/><rect width="3" height="8" fill="#fff" opacity=".55"/></pattern>`).join("")}</defs>`;
+ fabs.forEach((f,i)=>{const v=val(f);if(!v)return;const w=sx(v),cap2=Math.min(w,Math.max(0,x0+L-x)),over=w-cap2;
+  const fill=f.st==="tent"?`url(#h${i})`:f.st==="orden"?"#fff":f.c,stroke=f.st==="orden"?`stroke="${f.c}" stroke-width="2" stroke-dasharray="5 4"`:`stroke="#fff" stroke-width="1"`;
+  const face=(xx,ww,o)=>`<g class="seg2" opacity="${o}"><title>${esc(f.n)} · ${v.toFixed(1)} ${unit} · ${SL[f.st]}${f.med==="est"?" · medidas estimadas":""}</title><polygon points="${xx},${y0} ${xx+dx},${y0-dy} ${xx+ww+dx},${y0-dy} ${xx+ww},${y0}" fill="${fill}" ${stroke} style="filter:brightness(1.15)"/><rect x="${xx}" y="${y0}" width="${ww}" height="${h}" fill="${fill}" ${stroke}/></g>`;
+  if(cap2>0)parts.push(face(x,cap2,1));
+  if(over>0)parts.push(face(Math.max(x,x0+L)+ (x<x0+L?0:0),over,.45).replace('<g class','<g transform="translate(14,0)" class'));
+  if(w>38&&x<x0+L)lab.push(`<text x="${x+Math.min(w,cap2)/2}" y="${y0+h/2}" text-anchor="middle" class="big" style="fill:${f.st==="orden"?"var(--ink)":"#fff"};paint-order:stroke;stroke:${f.st==="orden"?"none":"#0006"};stroke-width:2px" transform="rotate(-90 ${x+Math.min(w,cap2)/2} ${y0+h/2})">${esc(f.n.replace(" · 3 nuevas"," nuevas"))}</text>`);
+  x+=w});
+ const box=`<polygon points="${x0},${y0} ${x0+dx},${y0-dy} ${x0+L+dx},${y0-dy} ${x0+L},${y0}" fill="#fff" stroke="var(--ink)" stroke-width="2"/><rect x="${x0}" y="${y0}" width="${L}" height="${h}" fill="#fff" stroke="var(--ink)" stroke-width="2"/><polygon points="${x0+L},${y0} ${x0+L+dx},${y0-dy} ${x0+L+dx},${y0-dy+h} ${x0+L},${y0+h}" fill="#e9ecef" stroke="var(--ink)" stroke-width="2"/>`;
+ const edge=`<polyline points="${x0},${y0} ${x0+L},${y0} ${x0+L},${y0+h}" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="${x0+L}" y1="${y0}" x2="${x0+L+dx}" y2="${y0-dy}" stroke="var(--ink)" stroke-width="2"/>`;
+ const free=Math.max(0,cap-used);
+ const ax=`<text x="${x0}" y="${H-10}" class="mu">0</text><text x="${x0+L}" y="${H-10}" text-anchor="end" class="mu">${cap} ${unit} útiles</text>`+(free>0?`<text x="${Math.min(x,x0+L)+(x0+L-Math.min(x,x0+L))/2}" y="${y0+h/2}" text-anchor="middle" class="big mu">${free.toFixed(1)} ${unit} libres</text>`:`<text x="${x0+Lt+dx}" y="${y0-dy-8}" text-anchor="end" class="big" style="fill:var(--blk)">No caben ${(used-cap).toFixed(1)} ${unit}</text>`);
+ svg.innerHTML=pat+box+parts.join("")+edge+lab.join("")+ax;
+ $("h2a").textContent=mode==="vol"?`${used.toFixed(1)} de ${cap} CBM: ${Math.round(pct)}% del contenedor por volumen.`:`Paradas, las cajas ocupan ${used.toFixed(1)} m de ${cap}: ${used>cap?"no caben todas":"sí caben"}.`;
+ $("suba").textContent=mode==="vol"?"Por volumen sí cabe. Pero las cajas miden 2.2 a 2.3 m de alto y el contenedor 2.69, así que no se apilan; cambia a «Por largo» para ver el acomodo real.":"Cada caja parada usa 0.6 a 0.9 m del largo. Lo que sale del contenedor en tono claro es lo que no cabe; acostarlas y apilarlas arriesga aplastar cajas de 300 a 670 kg.";
+ $("stleg").innerHTML=[["bodega","",SL.bodega],["firme","",SL.firme],["tent","h",SL.tent],["orden","o",SL.orden]].map(s=>`<span class="x"><i class="sw ${s[1]}" style="--c:var(--ink);display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;${s[1]==="h"?"background:repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)":s[1]==="o"?"border:2px dashed var(--ink)":"background:var(--ink)"}"></i>${s[2]}</span>`).join("")+`<span class="x" style="color:var(--mut)">El color es el fabricante; el relleno, su estatus.</span>`;
+ let run=0;const outN=new Set();fabs.forEach(f=>{const v=val(f);if(run+v>cap+1e-9&&v)outN.add(f.n);run+=v});
+ $("flist").innerHTML=fabs.map(f=>{const v=val(f),o=used>cap&&outN.has(f.n);return `<div class="fi${o?" out":""}"><span class="sw ${f.st==="tent"?"h":f.st==="orden"?"o":""}" style="--c:${f.c}"></span><span><b>${esc(f.n)}</b><small>${f.acc?"Calentadores, piedras y sombreros":f.cajas.length+" saunas"} · ${SL[f.st]}${f.med==="est"?" · medidas estimadas":" · medidas reales"}${o?'<br><strong style="color:var(--blk)">Queda fuera, toda o en parte</strong>':""}</small></span><span class="v">${mode==="vol"||!f.acc?v.toFixed(1)+" "+unit:"en huecos"}</span></div>`}).join("")}
+ctDraw();new ResizeObserver(()=>ctDraw()).observe($("ct"));
+$("aseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.k;$("aseg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));ctDraw()});
+$("sseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;scen=b.dataset.k;$("sseg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));ctDraw()});
+/* 07 gantt */
+const G=D.gantt,dt=s=>new Date(s+"T12:00:00");let hz="E";
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fd=d=>`${d.getDate()} ${MES[d.getMonth()]}`;
+function gDraw(){const a=dt(G.ini),z=dt(hz==="E"?G.finE:G.finT),span=z-a,P=s=>Math.max(0,Math.min(100,100*(dt(s)-a)/span));
+ const ticks=[];for(let d=new Date(a);d<=z;d.setDate(d.getDate()+(hz==="E"?2:7)))ticks.push(new Date(d));
+ const firm=G.filas.filter(r=>r.st==="bodega"||r.st==="firme").length,ent=G.filas.filter(r=>r.b).length;
+ $("h2g").textContent=hz==="E"?`${firm} de ${ent} con fecha firme a la bodega de Eric; la última llega el 31 dic.`:`Si todo llega al 31, el contenedor estaría en Toluca entre el 30 ene y el 6 feb.`;
+ const rows=G.filas.map(r=>{const t=r.st==="tent"?"tent":"";let bars="";
+  if(!r.b)bars=`<span class="ap" style="left:${hz==="E"?0:P(r.f)}%">${hz==="E"?"Va aparte en febrero →":"Febrero, va aparte"}</span>`;
+  else{if(r.b>r.f||r.f!==r.b)bars+=`<i class="f ${t}" style="left:${P(r.f)}%;width:${P(r.b)-P(r.f)}%" title="Lista en fábrica ${fd(dt(r.f))}"></i>`;
+   bars+=`<i class="b ${t}" style="left:${P(r.b)}%;width:${Math.max(.6,P(G.etd)-P(r.b))}%" title="En bodega de Eric desde ${fd(dt(r.b))}"></i>`;
+   if(hz==="T")bars+=`<i class="m" style="left:${P(G.etd)}%;width:${P(G.eta[0])-P(G.etd)}%" title="En el mar"></i><i class="a" style="left:${P(G.eta[0])}%;width:${P(G.eta[1])-P(G.eta[0])}%" title="Llegada estimada a Toluca"></i>`}
+  return `<div class="grw" title="${esc(r.x)}"><b>${esc(r.n)}<small>${r.b?SL[r.st]+" · llega "+fd(dt(r.b)):"Fuera de este contenedor"}</small></b><div class="gtr">${bars}</div></div>`}).join("");
+ const ln=(s,c,t)=>`<div class="gln" style="left:${P(s)}%;background:${c}"><span style="color:${c}">${t}</span></div>`;
+ $("gt").innerHTML=`<div class="gax"><i></i><div>${ticks.map(d=>`<span style="left:${100*(d-a)/span}%">${fd(d)}</span>`).join("")}</div></div>${rows}<div class="lines">${ln(G.hoy,"var(--ink)","Hoy")}${ln(G.lim,"var(--blk)","Límite 31 dic")}${ln(G.etd,"var(--band)","Barco 7 ene")}</div>`;
+ $("gleg").innerHTML=[["#d9dde2","Lista, esperando en fábrica"],["var(--cur)","En bodega de Eric"]].concat(hz==="T"?[["var(--ink)","En el mar"],["repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)","Llegada estimada a Toluca"]]:[]).map(s=>`<span style="--c:${s[0]}">${s[1]}</span>`).join("")+`<span class="x" style="color:var(--mut)">Barra tenue y punteada: fecha tentativa.</span>`}
+gDraw();
+$("gseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hz=b.dataset.k;$("gseg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));gDraw()});
+const dlg=$("dlg"),bx=$("bx");
+function show(f){bx.style.setProperty("--c",SC[f.sem]);bx.innerHTML=`<button class="x" aria-label="Cerrar">×</button><span class="mono">FABRICANTE · ${SN[f.sem]}</span><h3>${esc(f.n)}</h3><dl><dt>Qué manda</dt><dd>${esc(f.q)}</dd><dt>Etapa</dt><dd>${f.sem==="ap"?"Fuera de este contenedor":esc(ET[f.etapa])}</dd><dt>Fecha</dt><dd>${esc(f.fecha||"Sin fecha")}</dd><dt>Estado</dt><dd>${esc(f.e)}</dd><dt>Lo que falta</dt><dd>${esc(f.p)}</dd></dl>`;dlg.classList.add("open");bx.querySelector(".x").focus()}
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")dlg.classList.remove("open")});
+const secs=[...document.querySelectorAll("section")],na=[...document.querySelectorAll("#secs a")];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);na.forEach((a,j)=>a.classList.toggle("on",i===j))}},{rootMargin:"-40% 0px -55% 0px"});secs.forEach(s=>io.observe(s));
+}
+
+</script></body></html>
