@@ -154,7 +154,7 @@ nav a.back{text-decoration:none;font-size:14px;border:1px solid var(--ink);borde
 <div><p class="eb">01 — Consolidación de importaciones · saunas</p><h1 id="h1"></h1><p class="lead" id="lead"></p></div>
 <div><div class="mh"><b>Camino al contenedor</b><span class="mono" id="hoy"></span></div>
 <ol class="tl" id="tl"></ol>
-<div class="fig"><p class="mono">FIG. 01</p><p>Un solo contenedor 40HQ desde la bodega de Eric en Shenzhen, entrega DDP en la bodega de Toluca. Si una fábrica no entrega antes del 31, su carga se queda fuera o Eric cobra el espacio vacío.</p></div></div>
+<div class="fig"><p class="mono">FIG. 01</p><p>Un solo contenedor 40HQ desde la bodega de Eric en Shenzhen, entrega DDP en la bodega de Toluca. Si una fábrica no entrega antes del 31, su carga se queda fuera o Eric cobra el espacio vacío. <span id="impo"></span></p></div></div>
 </div>
 <div class="kpis" id="kpis"></div></section>
 </div></div>
@@ -188,7 +188,7 @@ const SN={ok:"Segura",at:"Por confirmar",rg:"En riesgo",ap:"Otro embarque"};
 const F=D.fabricas,ent=F.filter(f=>f.sem!=="ap"),enB=ent.filter(f=>f.etapa>=3).length;
 const dias=Math.round((new Date(D.limite)-new Date(D.corte))/864e5);
 const $=id=>document.getElementById(id);
-$("hoy").textContent="Corte "+D.corteTxt;$("h2d").textContent=`${D.decisiones.length} respuestas que destraban el embarque.`;
+$("hoy").textContent="Corte "+D.corteTxt;if(D.importador)$("impo").textContent=`Importador: ${D.importador.n} (${D.importador.d}).`;$("h2d").textContent=`${D.decisiones.length} respuestas que destraban el embarque.`;
 $("h1").textContent=`${enB} de ${ent.length} fábricas ya en la bodega de Eric.`;
 const rg=ent.filter(f=>f.sem==="rg").length,at=ent.filter(f=>f.sem==="at").length;
 $("lead").textContent=`Corte del ${D.corteTxt}. Faltan ${dias} días para la fecha límite del 31 de diciembre. Del contenedor de enero, ${D.seguras} de ${D.lote1} saunas son seguras y ${D.lote1-D.seguras} están en riesgo de pasar a otro embarque. Rafa tiene ${D.decisiones.length} decisiones abiertas.`;

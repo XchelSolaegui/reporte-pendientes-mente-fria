@@ -198,6 +198,10 @@
    "d": "Eric no ha confirmado espacio ni si se alcanza con el retraso de KH."
   },
   {
+   "t": "Facturas detenidas",
+   "d": "Falta la dirección completa de ORCHICANNA, el importador, para que las fábricas emitan sus facturas."
+  },
+  {
    "t": "Espacio en el contenedor",
    "d": "El 22 dic Eric calculó que AMHUS, Bropool, KH, Hachillspa y Mexda ocupan 10.84 m de 12 m. Las 7 saunas de Sipher, Alphasauna y Sansheng quizá no quepan."
   },
@@ -540,5 +544,9 @@
    "rie": 3
   }
  ],
- "invNota": "Verde: seguras. Amarillo: en riesgo de pasar a otro embarque o sin fecha."
+ "invNota": "Verde: seguras. Amarillo: en riesgo de pasar a otro embarque o sin fecha.",
+ "importador": {
+  "n": "ORCHICANNA",
+  "d": "confirmado por Eric el 26 dic"
+ }
 }
