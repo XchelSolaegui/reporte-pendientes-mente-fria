@@ -1,6 +1,6 @@
 {
  "corte": "2026-12-28",
- "corteTxt": "28 dic, 1:12 PM",
+ "corteTxt": "28 dic, 5:51 PM",
  "limite": "2026-12-31",
  "hitos": [
   {
@@ -11,8 +11,14 @@
   },
   {
    "f": "28 dic",
+   "t": "Manuales de instalación pedidos",
+   "s": "Se pidieron a las 9 fábricas.",
+   "c": "done"
+  },
+  {
+   "f": "28 dic",
    "t": "Hoy",
-   "s": "Mexda prevista el 30, Sipher lista el 29 (recolección por confirmar el 31).",
+   "s": "Mexda prevista el 30, Sipher lista el 29 (recolección por confirmar el 31). 19 calentadores HUUM aún sin pedir.",
    "c": "now"
   },
   {
@@ -24,7 +30,7 @@
   {
    "f": "7, 15 o 21 ene",
    "t": "Barco por elegir",
-   "s": "Ninguno reservado. Lo decide Rafa."
+   "s": "Ninguno reservado. Operaciones propone el 21 ene; lo decide Rafa."
   },
   {
    "f": "30 ene – 14 feb",
@@ -54,13 +60,13 @@
    "f": "Alphasauna"
   },
   {
-   "t": "Sipher, pedido nuevo: comprobante del anticipo",
-   "d": "Y liberar la fabricación de la 05 HUUM Exterior.",
+   "t": "Sipher, pedido nuevo: comprobante y orden de compra",
+   "d": "Rafa dijo que el anticipo ya está pagado; falta el comprobante, la orden de compra y liberar la 05 HUUM Exterior.",
    "f": "Sipher"
   },
   {
    "t": "Smartmak: calentador y control de las 2 Essentials",
-   "d": "La fábrica no admite 9 kW sin neutro.",
+   "d": "La fábrica no admite 9 kW sin neutro. Opción nueva: usar 2 Toule que sobran.",
    "f": "Smartmak"
   },
   {
@@ -180,8 +186,8 @@
    "etapa": 0,
    "fecha": "~15 días al arrancar",
    "sem": "ap",
-   "e": "Carga compartida (LCL). Anticipo sin comprobante, sin orden.",
-   "p": "Comprobante del anticipo."
+   "e": "Carga compartida (LCL). Rafa dijo que el anticipo ya está pagado.",
+   "p": "Comprobante y orden de compra."
   },
   {
    "n": "Alphasauna · segundo envío",
@@ -204,12 +210,16 @@
  ],
  "riesgos": [
   {
-   "t": "KH y Sansheng después del 31 dic",
-   "d": "KH se recoge el 3 ene y Sansheng se estima el 1 ene. Sansheng trae la única 05 HUUM."
+   "t": "19 calentadores HUUM sin pedir",
+   "d": "13 del primer contenedor, 5 del segundo envío y 1 de Smartmak. Una cabina sin calentador no se puede entregar; 14 de las 17 vendidas llevan HUUM. Se prepara cotización con un proveedor en Estados Unidos."
   },
   {
-   "t": "Barco sin reservar",
-   "d": "Eric ve inviable el del 7 ene con todas las fábricas; la opción A deja fuera 6 saunas."
+   "t": "Plan de instalación",
+   "d": "Empieza el 2 feb y supone equipos a finales de enero; hay que recorrerlo."
+  },
+  {
+   "t": "KH y Sansheng después del 31 dic",
+   "d": "KH se recoge el 3 ene y Sansheng se estima el 1 ene. Sansheng trae la única 05 HUUM."
   },
   {
    "t": "Espacio en el contenedor",
@@ -514,7 +524,7 @@
     "f": null,
     "b": null,
     "nota": "Segundo envío (LCL), sin fecha",
-    "x": "4 nuevas; anticipo no consta pagado."
+    "x": "4 nuevas; anticipo pagado según Rafa, falta comprobante y orden."
    },
    {
     "n": "Alphasauna · segundo envío",
@@ -565,7 +575,7 @@
     "llega": "2027-02-13",
     "llegaTxt": "13 feb, un día antes que B y con más margen",
     "saunas": 20,
-    "nota": "si caben",
+    "nota": "si caben · propuesta de operaciones, sin decidir",
     "cli": "16 de 17"
    }
   ]
@@ -599,7 +609,7 @@
   "d": "falta que Eric confirme su dirección para las facturas"
  },
  "enBodega": 8,
- "leadBarco": "No hay barco reservado: Eric ve inviable el del 7 ene con las fechas de KH y Sansheng, y Rafa debe elegir entre tres opciones.",
+ "leadBarco": "No hay barco reservado: Rafa debe elegir entre tres opciones (operaciones propone el 21 ene). 19 calentadores HUUM siguen sin pedirse.",
  "barcos": [
   {
    "k": "A",
@@ -630,11 +640,11 @@
    "llega": "2027-02-13",
    "llegaTxt": "13 feb, un día antes que B y con más margen",
    "saunas": 20,
-   "nota": "si caben",
+   "nota": "si caben · propuesta de operaciones, sin decidir",
    "cli": "16 de 17"
   }
  ],
- "barcoNota": "Llegadas estimadas al puerto de Lázaro Cárdenas; falta sumar aduana y traslado a Toluca. No son fechas para prometer. El límite del 31 dic en bodega aplica solo a la opción A.",
+ "barcoNota": "Llegadas estimadas al puerto de Lázaro Cárdenas; falta sumar aduana y traslado a Toluca. No son fechas para prometer. El límite del 31 dic en bodega aplica solo a la opción A. Operaciones propone la C con los calentadores HUUM por Estados Unidos en un solo cruce (primeros juegos completos en Toluca en la segunda mitad de febrero, estimado); Rafa no lo ha decidido. Si sale la A, 9 de sus 14 cabinas esperarían calentador en Toluca.",
  "modelos": [
   {
    "n": "01 HUUM",
