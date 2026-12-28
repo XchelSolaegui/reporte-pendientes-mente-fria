@@ -137,7 +137,8 @@ nav a.back{text-decoration:none;font-size:14px;border:1px solid var(--ink);borde
 .gtr i{position:absolute;top:12px;height:20px;border-radius:3px}
 .gtr i.f{background:#d9dde2}.gtr i.b{background:var(--cur)}.gtr i.m{background:var(--ink)}.gtr i.a{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,#fff 3px 6px);border:1px solid var(--ink)}
 .gtr i.tent{opacity:.6;outline:1px dashed var(--ink);outline-offset:1px}
-.gtr .ap{position:absolute;top:12px;font-size:13px;color:var(--mut)}
+.gtr i.late{outline:2px solid var(--blk);outline-offset:1px}
+.gtr .ap{white-space:nowrap;background:#ffffffe6;padding:0 6px;z-index:1;position:absolute;top:12px;font-size:13px;color:var(--mut)}
 .gax{display:grid;grid-template-columns:150px 1fr;height:34px;border-bottom:1px solid var(--ink)}
 .gax div{position:relative}.gax span{position:absolute;bottom:6px;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .gln{position:absolute;top:0;bottom:0;width:2px;pointer-events:none}
@@ -158,23 +159,23 @@ nav a.back{text-decoration:none;font-size:14px;border:1px solid var(--ink);borde
 <div class="kpis" id="kpis"></div></section>
 </div></div>
 <main class="in">
-<section id="s2"><div class="sh"><div><p class="eb">02 — Decisiones de Rafa</p><h2>5 respuestas que destraban el embarque.</h2><p class="sub">Cada una frena a una fábrica. Conforme se respondan pasan a resueltas.</p></div><ol class="dec" id="dec"></ol></div></section>
+<section id="s2"><div class="sh"><div><p class="eb">02 — Decisiones de Rafa</p><h2 id="h2d"></h2><p class="sub">Cada una frena a una fábrica o al embarque. Conforme se respondan salen de la lista.</p></div><ol class="dec" id="dec"></ol></div></section>
 <section id="s3"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">03 — Avance por fabricante</p><h2 id="h2f"></h2></div></div>
 <div class="tools" style="margin-top:24px" id="fch"></div>
 <div class="fab" id="fab" role="table" aria-label="Avance por fabricante"></div>
 <div class="leg" id="leg"></div></section>
 <section id="s4"><div class="sh"><div><p class="eb">04 — Riesgos</p><h2>Lo que puede dejar carga fuera.</h2></div><div class="cards" id="rsk"></div></div></section>
-<section id="s5"><div class="sh"><div><p class="eb">05 — Saunas vendidas contra pedidas</p><h2>11 saunas libres de 27 por llegar.</h2><p class="sub">Por llegar, comprometidas con clientes y libres. Lo negativo es venta sin pedido.</p></div><div><div class="bars" id="inv"></div>
-<p class="sub" style="margin-top:18px">Al ERP le faltan 12 de las saunas pedidas; falta decidir si se dan de alta.</p></div></div></section>
+<section id="s5"><div class="sh"><div><p class="eb">05 — Saunas por embarque</p><h2 id="h2l"></h2><p class="sub">Saunas pedidas a fábricas, agrupadas por el embarque en que viajarían. Ninguna ha llegado a México.</p></div><div><div class="bars" id="inv"></div>
+<p class="sub" style="margin-top:18px" id="invn"></p></div></div></section>
 <section id="s6"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">06 — Espacio en el contenedor 40HQ</p><h2 id="h2a"></h2><p class="sub" id="suba"></p></div></div>
-<div class="ctools"><div class="seg" id="aseg" role="group" aria-label="Medir por"><button class="on" data-k="vol">Por volumen (CBM)</button><button data-k="lar">Por largo (cajas paradas)</button></div><div class="seg" id="sseg" role="group" aria-label="Escenario"><button class="on" data-k="all">Con las 3 nuevas de Sipher</button><button data-k="sin">Sin ellas</button></div></div>
+<div class="ctools"><div class="seg" id="aseg" role="group" aria-label="Medir por"><button class="on" data-k="vol">Por volumen (CBM)</button><button data-k="lar">Por largo (cajas paradas)</button></div><div class="seg" id="sseg" role="group" aria-label="Escenario"><button class="on" data-k="all">Contenedor de enero completo</button><button data-k="sin">Solo lo seguro</button></div></div>
 <div class="ctwrap"><svg id="ct" role="img" aria-label="Contenedor 40HQ lleno por fabricante"></svg></div>
 <div class="leg" id="stleg"></div>
 <div class="flist" id="flist"></div></section>
 <section id="s7"><div class="sh" style="grid-template-columns:1fr"><div><p class="eb">07 — Fechas de entrega por proveedor</p><h2 id="h2g"></h2><p class="sub">De la fábrica a la bodega de Eric en Shenzhen, y de ahí por barco a la bodega de Toluca.</p></div></div>
 <div class="ctools"><div class="seg" id="gseg" role="group" aria-label="Horizonte"><button class="on" data-k="E">Hasta la bodega de Eric</button><button data-k="T">Hasta Toluca</button></div></div>
 <div class="gwrap"><div class="gt" id="gt"></div></div><div class="leg" id="gleg"></div></section>
-<footer><p class="mono">Fuente: corte de importación de saunas que prepara Xchel (Operaciones) y hoja «Proveedores MF Sauna China» (pestañas Calendario entregas y Acomodo 40HQ; medidas de AMHUS, Sansheng, Hachillspa, Alphasauna, Sipher y Mexda son estimadas hasta tener su packing list). <a href="index.html">Volver al cierre de pendientes</a></p></footer>
+<footer><p class="mono">Fuente: corte diario del proyecto de consolidación de importaciones y hoja «Proveedores MF Sauna China» (pestañas Calendario entregas y Acomodo 40HQ; medidas de AMHUS, Sansheng, Hachillspa, Alphasauna, Sipher y Mexda son estimadas hasta tener su packing list). <a href="index.html">Volver al cierre de pendientes</a></p></footer>
 </main>
 <div id="dlg" role="dialog" aria-modal="true"><div class="bx" id="bx"></div></div>
 <script>
@@ -183,16 +184,16 @@ const D=/*IMP*/null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ET=["En producción","Lista / empacada","Recolección programada","En bodega de Eric","Embarcada"];
 const SC={ok:"var(--ok)",at:"#d9a21b",rg:"var(--blk)",ap:"var(--pen)"};
-const SN={ok:"A tiempo",at:"Por confirmar",rg:"En riesgo",ap:"Va aparte"};
+const SN={ok:"Segura",at:"Por confirmar",rg:"En riesgo",ap:"Otro embarque"};
 const F=D.fabricas,ent=F.filter(f=>f.sem!=="ap"),enB=ent.filter(f=>f.etapa>=3).length;
 const dias=Math.round((new Date(D.limite)-new Date(D.corte))/864e5);
 const $=id=>document.getElementById(id);
-$("hoy").textContent="Corte "+D.corteTxt;
+$("hoy").textContent="Corte "+D.corteTxt;$("h2d").textContent=`${D.decisiones.length} respuestas que destraban el embarque.`;
 $("h1").textContent=`${enB} de ${ent.length} fábricas ya en la bodega de Eric.`;
 const rg=ent.filter(f=>f.sem==="rg").length,at=ent.filter(f=>f.sem==="at").length;
-$("lead").textContent=`Faltan ${dias} días para la fecha límite del 31 de diciembre. ${ent.filter(f=>f.sem==="ok").length} fábricas van a tiempo, ${at} tienen fecha por confirmar y ${rg} están en riesgo de no llegar. Rafa tiene ${D.decisiones.length} decisiones abiertas que destraban el embarque.`;
+$("lead").textContent=`Corte del ${D.corteTxt}. Faltan ${dias} días para la fecha límite del 31 de diciembre. Del contenedor de enero, ${D.seguras} de ${D.lote1} saunas son seguras y ${D.lote1-D.seguras} están en riesgo de pasar a otro embarque. Rafa tiene ${D.decisiones.length} decisiones abiertas.`;
 $("tl").innerHTML=D.hitos.map(h=>`<li class="${h.c||""}"><span class="d">${esc(h.f)}</span><span class="o"></span><div><b>${esc(h.t)}</b><span class="s">${esc(h.s)}</span></div></li>`).join("");
-const K=[[enB+"/"+ent.length,"fábricas con carga en la bodega de Eric"],[dias,"días para la fecha límite (31 dic)"],["~"+D.cbm,"CBM libres en el contenedor"],[D.decisiones.length,"decisiones de Rafa abiertas"]];
+const K=[[enB+"/"+ent.length,"fábricas con carga en la bodega de Eric"],[dias,"días para la fecha límite (31 dic)"],[D.seguras+"/"+D.lote1,"saunas seguras para el contenedor de enero"],[D.decisiones.length,"decisiones de Rafa abiertas"]];
 $("kpis").innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><p>${k[1]}</p></div>`).join("");
 $("dec").innerHTML=D.decisiones.map(d=>`<li><div><b>${esc(d.t)}</b><p>${esc(d.d)}</p></div><span class="tag">${esc(d.f)}</span></li>`).join("");
 $("h2f").textContent=`${ent.filter(f=>f.sem==="ok").length} a tiempo, ${at} por confirmar, ${rg} en riesgo.`;
@@ -207,14 +208,16 @@ draw();
 $("fab").addEventListener("click",e=>{const b=e.target.closest(".fr[data-i]");if(b)show(F[+b.dataset.i])});
 $("leg").innerHTML=ET.map((e,i)=>`<span style="--c:var(--ink)">${i+1}. ${e}</span>`).join("");
 $("rsk").innerHTML=D.riesgos.map(r=>`<div class="card rk"><div class="top"><span>Riesgo</span></div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p></div>`).join("");
-const mx=Math.max(...D.inv.map(r=>r.por));
-$("inv").innerHTML=`<div class="fr hd" style="grid-template-columns:minmax(0,160px) 1fr 70px 70px 70px;cursor:default"><span>Equipo</span><span></span><span>Por llegar</span><span>Vendidas</span><span>Libres</span></div>`+D.inv.map(r=>`<div class="fr" style="grid-template-columns:minmax(0,160px) 1fr 70px 70px 70px;cursor:default"><span class="fn">${esc(r.n)}</span><span class="trk" style="display:flex;height:20px;background:var(--fog);border-radius:3px;overflow:hidden"><i style="width:${100*Math.min(r.com,r.por)/mx}%;background:var(--cur)"></i><i style="width:${100*Math.max(r.por-r.com,0)/mx}%;background:var(--ok)"></i></span><span class="pc">${r.por}</span><span class="pc">${r.com}</span><span class="pc" style="color:${r.por-r.com<0?"var(--blk)":"inherit"};font-weight:600">${r.por-r.com}</span></div>`).join("");
+const tl=D.lotes.reduce((a,l)=>a+l.seg+l.rie,0),mx=Math.max(...D.lotes.map(l=>l.seg+l.rie));
+$("h2l").textContent=`${tl} saunas pedidas: ${D.lotes[0].seg+D.lotes[0].rie} en el contenedor de enero, ${D.seguras} de ellas seguras.`;
+$("inv").innerHTML=D.lotes.map(l=>`<div class="fr" style="grid-template-columns:minmax(0,190px) 1fr 70px;cursor:default"><span class="fn">${esc(l.n)}<small>${esc(l.nota)}</small></span><span class="trk" style="display:flex;height:20px;background:var(--fog);border-radius:3px;overflow:hidden"><i style="width:${100*l.seg/mx}%;background:var(--ok)" title="Seguras: ${l.seg}"></i><i style="width:${100*l.rie/mx}%;background:#d9a21b" title="En riesgo o sin fecha: ${l.rie}"></i></span><span class="pc" style="font-weight:600">${l.seg+l.rie}</span></div>`).join("");
+$("invn").textContent=D.invNota||"";
 
 /* 06 contenedor */
-const CT=D.ct,SL={bodega:"En bodega de Eric",firme:"Fecha firme",tent:"Tentativa",orden:"Sin orden ni fecha"};
+const CT=D.ct,SL={bodega:"En bodega de Eric",firme:"Segura, por recoger",tent:"En riesgo",orden:"Otro embarque",aparte:"Otro embarque"};
 let mode="vol",scen="all";
 function ctDraw(){
- const fabs=CT.fabs.filter(f=>scen==="all"||f.st!=="orden");
+ const fabs=CT.fabs.filter(f=>f.st!=="orden"&&(scen==="all"||f.st!=="tent"));
  const cap=mode==="vol"?CT.cbm:CT.largo,unit=mode==="vol"?"CBM":"m";
  const val=f=>f.cajas.reduce((a,c)=>a+(mode==="vol"?c[2]:c[1]),0);
  const used=fabs.reduce((a,f)=>a+val(f),0),pct=100*used/cap;
@@ -235,8 +238,8 @@ function ctDraw(){
  const ax=`<text x="${x0}" y="${H-10}" class="mu">0</text><text x="${x0+L}" y="${H-10}" text-anchor="end" class="mu">${cap} ${unit} útiles</text>`+(free>0?`<text x="${Math.min(x,x0+L)+(x0+L-Math.min(x,x0+L))/2}" y="${y0+h/2}" text-anchor="middle" class="big mu">${free.toFixed(1)} ${unit} libres</text>`:`<text x="${x0+Lt+dx}" y="${y0-dy-8}" text-anchor="end" class="big" style="fill:var(--blk)">No caben ${(used-cap).toFixed(1)} ${unit}</text>`);
  svg.innerHTML=pat+box+parts.join("")+edge+lab.join("")+ax;
  $("h2a").textContent=mode==="vol"?`${used.toFixed(1)} de ${cap} CBM: ${Math.round(pct)}% del contenedor por volumen.`:`Paradas, las cajas ocupan ${used.toFixed(1)} m de ${cap}: ${used>cap?"no caben todas":"sí caben"}.`;
- $("suba").textContent=mode==="vol"?"Por volumen sí cabe. Pero las cajas miden 2.2 a 2.3 m de alto y el contenedor 2.69, así que no se apilan; cambia a «Por largo» para ver el acomodo real.":"Cada caja parada usa 0.6 a 0.9 m del largo. Lo que sale del contenedor en tono claro es lo que no cabe; acostarlas y apilarlas arriesga aplastar cajas de 300 a 670 kg.";
- $("stleg").innerHTML=[["bodega","",SL.bodega],["firme","",SL.firme],["tent","h",SL.tent],["orden","o",SL.orden]].map(s=>`<span class="x"><i class="sw ${s[1]}" style="--c:var(--ink);display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;${s[1]==="h"?"background:repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)":s[1]==="o"?"border:2px dashed var(--ink)":"background:var(--ink)"}"></i>${s[2]}</span>`).join("")+`<span class="x" style="color:var(--mut)">El color es el fabricante; el relleno, su estatus.</span>`;
+ $("suba").textContent=(CT.nota?CT.nota+" ":"")+(mode==="vol"?"Por volumen sí cabe. Pero las cajas miden 2.2 a 2.3 m de alto y el contenedor 2.69, así que no se apilan; cambia a «Por largo» para ver el acomodo real.":"Cada caja parada usa 0.6 a 0.9 m del largo. Lo que sale del contenedor en tono claro es lo que no cabe; acostarlas y apilarlas arriesga aplastar cajas de 300 a 670 kg.");
+ $("stleg").innerHTML=[["bodega","",SL.bodega],["firme","",SL.firme],["tent","h",SL.tent]].map(s=>`<span class="x"><i class="sw ${s[1]}" style="--c:var(--ink);display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;${s[1]==="h"?"background:repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)":s[1]==="o"?"border:2px dashed var(--ink)":"background:var(--ink)"}"></i>${s[2]}</span>`).join("")+`<span class="x" style="color:var(--mut)">El color es el fabricante; el relleno, su estatus.</span>`;
  let run=0;const outN=new Set();fabs.forEach(f=>{const v=val(f);if(run+v>cap+1e-9&&v)outN.add(f.n);run+=v});
  $("flist").innerHTML=fabs.map(f=>{const v=val(f),o=used>cap&&outN.has(f.n);return `<div class="fi${o?" out":""}"><span class="sw ${f.st==="tent"?"h":f.st==="orden"?"o":""}" style="--c:${f.c}"></span><span><b>${esc(f.n)}</b><small>${f.acc?"Calentadores, piedras y sombreros":f.cajas.length+" saunas"} · ${SL[f.st]}${f.med==="est"?" · medidas estimadas":" · medidas reales"}${o?'<br><strong style="color:var(--blk)">Queda fuera, toda o en parte</strong>':""}</small></span><span class="v">${mode==="vol"||!f.acc?v.toFixed(1)+" "+unit:"en huecos"}</span></div>`}).join("")}
 ctDraw();new ResizeObserver(()=>ctDraw()).observe($("ct"));
@@ -248,17 +251,17 @@ const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","di
 const fd=d=>`${d.getDate()} ${MES[d.getMonth()]}`;
 function gDraw(){const a=dt(G.ini),z=dt(hz==="E"?G.finE:G.finT),span=z-a,P=s=>Math.max(0,Math.min(100,100*(dt(s)-a)/span));
  const ticks=[];for(let d=new Date(a);d<=z;d.setDate(d.getDate()+(hz==="E"?2:7)))ticks.push(new Date(d));
- const firm=G.filas.filter(r=>r.st==="bodega"||r.st==="firme").length,ent=G.filas.filter(r=>r.b).length;
- $("h2g").textContent=hz==="E"?`${firm} de ${ent} con fecha firme a la bodega de Eric; la última llega el 31 dic.`:`Si todo llega al 31, el contenedor estaría en Toluca entre el 30 ene y el 6 feb.`;
- const rows=G.filas.map(r=>{const t=r.st==="tent"?"tent":"";let bars="";
-  if(!r.b)bars=`<span class="ap" style="left:${hz==="E"?0:P(r.f)}%">${hz==="E"?"Va aparte en febrero →":"Febrero, va aparte"}</span>`;
+ const firm=G.filas.filter(r=>r.st==="bodega"||r.st==="firme").length,ent=G.filas.filter(r=>r.lote===1).length,late=G.filas.filter(r=>r.b&&r.b>G.lim).map(r=>r.n);
+ $("h2g").textContent=hz==="E"?`${firm} de ${ent} fábricas del contenedor de enero ya están o tienen fecha segura${late.length?"; "+late.join(", ")+" se pasa del límite":""}.`:`Si sale el barco del 7 ene, llegaría a Toluca entre el ${fd(dt(G.eta[0]))} y el ${fd(dt(G.eta[1]))}. Es cálculo, no promesa.`;
+ const rows=G.filas.map(r=>{const t=r.st==="tent"?"tent":"",lt=r.b&&r.b>G.lim?" late":"";let bars="";
+  if(!r.b)bars=`<span class="ap" style="left:${r.f?P(r.f):P(G.hoy)}%;${r.f&&P(r.f)>70?"transform:translateX(-100%)":""}">${esc(r.nota)}</span>`;
   else{if(r.b>r.f||r.f!==r.b)bars+=`<i class="f ${t}" style="left:${P(r.f)}%;width:${P(r.b)-P(r.f)}%" title="Lista en fábrica ${fd(dt(r.f))}"></i>`;
-   bars+=`<i class="b ${t}" style="left:${P(r.b)}%;width:${Math.max(.6,P(G.etd)-P(r.b))}%" title="En bodega de Eric desde ${fd(dt(r.b))}"></i>`;
+   bars+=`<i class="b ${t}${lt}" style="left:${P(r.b)}%;width:${Math.max(.6,P(G.etd)-P(r.b))}%" title="En bodega de Eric desde ${fd(dt(r.b))}"></i>`;
    if(hz==="T")bars+=`<i class="m" style="left:${P(G.etd)}%;width:${P(G.eta[0])-P(G.etd)}%" title="En el mar"></i><i class="a" style="left:${P(G.eta[0])}%;width:${P(G.eta[1])-P(G.eta[0])}%" title="Llegada estimada a Toluca"></i>`}
-  return `<div class="grw" title="${esc(r.x)}"><b>${esc(r.n)}<small>${r.b?SL[r.st]+" · llega "+fd(dt(r.b)):"Fuera de este contenedor"}</small></b><div class="gtr">${bars}</div></div>`}).join("");
+  return `<div class="grw" title="${esc(r.x)}"><b>${esc(r.n)}<small>${r.b?SL[r.st]+(r.bt?" · "+esc(r.bt):" · llega "+fd(dt(r.b))):esc(SL[r.st]||"")}</small></b><div class="gtr">${bars}</div></div>`}).join("");
  const ln=(s,c,t)=>`<div class="gln" style="left:${P(s)}%;background:${c}"><span style="color:${c}">${t}</span></div>`;
  $("gt").innerHTML=`<div class="gax"><i></i><div>${ticks.map(d=>`<span style="left:${100*(d-a)/span}%">${fd(d)}</span>`).join("")}</div></div>${rows}<div class="lines">${ln(G.hoy,"var(--ink)","Hoy")}${ln(G.lim,"var(--blk)","Límite 31 dic")}${ln(G.etd,"var(--band)","Barco 7 ene")}</div>`;
- $("gleg").innerHTML=[["#d9dde2","Lista, esperando en fábrica"],["var(--cur)","En bodega de Eric"]].concat(hz==="T"?[["var(--ink)","En el mar"],["repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)","Llegada estimada a Toluca"]]:[]).map(s=>`<span style="--c:${s[0]}">${s[1]}</span>`).join("")+`<span class="x" style="color:var(--mut)">Barra tenue y punteada: fecha tentativa.</span>`}
+ $("gleg").innerHTML=[["#d9dde2","Lista, esperando en fábrica"],["var(--cur)","En bodega de Eric"]].concat(hz==="T"?[["var(--ink)","En el mar"],["repeating-linear-gradient(45deg,var(--ink) 0 2px,#fff 2px 4px)","Llegada estimada a Toluca"]]:[]).map(s=>`<span style="--c:${s[0]}">${s[1]}</span>`).join("")+`<span class="x" style="color:var(--mut)">Barra tenue y punteada: en riesgo. Borde rojo: llega después del límite.</span>`}
 gDraw();
 $("gseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hz=b.dataset.k;$("gseg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));gDraw()});
 const dlg=$("dlg"),bx=$("bx");
