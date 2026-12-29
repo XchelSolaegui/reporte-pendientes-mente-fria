@@ -1,77 +1,71 @@
 {
- "corte": "2026-12-28",
- "corteTxt": "28 dic, 5:51 PM",
+ "corte": "2026-12-29",
+ "corteTxt": "29 dic, 5:52 PM",
  "limite": "2026-12-31",
  "hitos": [
   {
    "f": "Dic",
    "t": "AMHUS, Bropool y Hachillspa en bodega",
-   "s": "8 saunas ya están en la bodega de Eric en Shenzhen.",
+   "s": "8 saunas ya están en la bodega de Eric. KEYA envió hoy los calentadores.",
    "c": "done"
   },
   {
-   "f": "28 dic",
-   "t": "Manuales de instalación pedidos",
-   "s": "Se pidieron a las 9 fábricas.",
-   "c": "done"
-  },
-  {
-   "f": "28 dic",
+   "f": "29 dic",
    "t": "Hoy",
-   "s": "Mexda prevista el 30, Sipher lista el 29 (recolección por confirmar el 31). 19 calentadores HUUM aún sin pedir.",
+   "s": "Sipher y Alphasauna se recogen el 30; Mexda prevista el 30, sin reconfirmar.",
    "c": "now"
   },
   {
-   "f": "31 dic",
-   "t": "Límite en bodega, solo para la opción A",
-   "s": "Sansheng (estimada 1 ene) y KH (3 ene) llegan después.",
+   "f": "1 al 3 ene",
+   "t": "Feriado en China",
+   "s": "Sansheng llega el 1 ene y KH queda lista el 3. Límite de carga del barco del 10, por confirmar.",
    "c": "lim"
   },
   {
-   "f": "7, 15 o 21 ene",
-   "t": "Barco por elegir",
-   "s": "Ninguno reservado. Operaciones propone el 21 ene; lo decide Rafa."
+   "f": "10 o 21 ene",
+   "t": "Barco por decidir",
+   "s": "Eric propone el 10 ene; la alternativa es el 21. Nada reservado."
   },
   {
-   "f": "30 ene – 14 feb",
-   "t": "Llegada estimada a puerto",
-   "s": "Lázaro Cárdenas, según la opción. Luego aduana y traslado a Toluca."
+   "f": "13 feb – 2 mar",
+   "t": "Llegada estimada a Toluca",
+   "s": "Según el barco. No es fecha para prometer."
   }
  ],
  "decisiones": [
   {
-   "t": "Barco: opción A, B o C",
-   "d": "A sale el 7 ene con 14 saunas (sin KH ni Sansheng); B el 15 ene y C el 21 ene, con las 20 si caben.",
+   "t": "Barco: tomar o no el del 10 ene",
+   "d": "Urge por el feriado en China del 1 al 3 ene. La alternativa es el 21 ene.",
    "f": "Embarque"
   },
   {
-   "t": "01 HUUM: qué cliente espera al segundo envío",
-   "d": "5 clientes; van 4 como máximo, o 2 si sale sin KH.",
+   "t": "Contenedor: 45HQ con las 20, o 40HQ",
+   "d": "Si es 40HQ, decidir qué saunas pasan a la segunda entrega (plan B: 3 Essentials sin cliente).",
+   "f": "Embarque"
+  },
+  {
+   "t": "01 HUUM: quién espera",
+   "d": "6 clientes y 4 lugares en la primera entrega.",
    "f": "Clientes"
   },
   {
-   "t": "Quién recibe primero en los modelos con saunas en riesgo",
-   "d": "01 HUUM, 03 HUUM, 03 HUUM Exterior y 05 HUUM Exterior.",
-   "f": "Clientes"
-  },
-  {
-   "t": "Alphasauna: pago pendiente y la exterior",
-   "d": "Liberar las 2 interiores empacadas y decidir si la exterior va en el segundo envío, pasa a Sipher o se cancela.",
+   "t": "Alphasauna: certificado de la madera y la exterior",
+   "d": "Sin el certificado la aduana puede detener la carga. La exterior espera el OK al diseño final o se cancela.",
    "f": "Alphasauna"
   },
   {
-   "t": "Sipher, pedido nuevo: comprobante y orden de compra",
-   "d": "Rafa dijo que el anticipo ya está pagado; falta el comprobante, la orden de compra y liberar la 05 HUUM Exterior.",
+   "t": "Sipher, pedido nuevo",
+   "d": "Cerrar la cotización nueva, comprobante del anticipo y orden de compra.",
    "f": "Sipher"
   },
   {
-   "t": "Smartmak: calentador y control de las 2 Essentials",
-   "d": "La fábrica no admite 9 kW sin neutro. Opción nueva: usar 2 Toule que sobran.",
+   "t": "Smartmak: calentador y control",
+   "d": "La fábrica no admite 9 kW sin neutro.",
    "f": "Smartmak"
   },
   {
    "t": "Madera: ¿se aceptan sin cedro rojo?",
-   "d": "Una 01 HUUM de KH y la 03 HUUM de Alphasauna no aparecen como cedro rojo.",
+   "d": "Una 01 HUUM de KH y la 03 HUUM de Alphasauna.",
    "f": "KH · Alphasauna"
   },
   {
@@ -88,7 +82,7 @@
    "fecha": "En bodega",
    "sem": "ok",
    "e": "En bodega de Eric. Certeza alta.",
-   "p": "Documentos finales."
+   "p": "Manual de instalación (sin respuesta)."
   },
   {
    "n": "Bropool",
@@ -97,7 +91,7 @@
    "fecha": "En bodega",
    "sem": "ok",
    "e": "En bodega de Eric. Certeza alta.",
-   "p": "Nada reportado."
+   "p": "Exporta a su nombre. Mandó manual general en inglés."
   },
   {
    "n": "Hachillspa",
@@ -106,160 +100,178 @@
    "fecha": "En bodega",
    "sem": "ok",
    "e": "En bodega de Eric. Certeza alta.",
-   "p": "Manijas y resolver el marco de la exterior."
+   "p": "Manijas y marco de la exterior (sin novedad)."
   },
   {
    "n": "Mexda",
    "q": "2 saunas",
    "etapa": 2,
    "fecha": "Prevista 30 dic",
-   "sem": "ok",
-   "e": "Certeza alta.",
-   "p": "Que KEYA le entregue el calentador."
+   "sem": "at",
+   "e": "Sin reconfirmar; saldo pendiente.",
+   "p": "Calentador de KEYA sin confirmar; mandará dibujo del cableado."
   },
   {
    "n": "Sipher",
    "q": "2 saunas",
-   "etapa": 1,
-   "fecha": "Listas 29 dic",
+   "etapa": 2,
+   "fecha": "Recolección 30 dic",
    "sem": "rg",
-   "e": "Pagadas; recolección por confirmar el 31 dic.",
-   "p": "Confirmar espacio en el contenedor."
+   "e": "En riesgo por fecha.",
+   "p": "Recolección según Eric (antes 31 dic)."
   },
   {
    "n": "Alphasauna",
-   "q": "2 saunas interiores",
-   "etapa": 1,
-   "fecha": "Sin fecha",
+   "q": "2 saunas",
+   "etapa": 2,
+   "fecha": "Recolección 30 dic",
    "sem": "rg",
-   "e": "Empacadas.",
-   "p": "Resolver el pago pendiente."
+   "e": "Falta el certificado de inspección de la madera.",
+   "p": "Certificado obligatorio; sin él la aduana puede detener la carga."
   },
   {
    "n": "Sansheng",
    "q": "3 saunas",
-   "etapa": 0,
-   "fecha": "Estimada 1 ene",
+   "etapa": 1,
+   "fecha": "Llega 1 ene",
    "sem": "rg",
-   "e": "Pago confirmado; después del límite del 31.",
-   "p": "Medidas finales."
+   "e": "Medidas recibidas; quizá no quepa en un 40HQ.",
+   "p": "Exporta a su nombre."
   },
   {
    "n": "KH",
    "q": "3 saunas",
-   "etapa": 2,
-   "fecha": "Recolección 3 ene",
+   "etapa": 1,
+   "fecha": "Lista 3 ene",
    "sem": "rg",
-   "e": "Cambio de vidrio; se pidió adelantarla.",
+   "e": "Al límite para el barco del 10 ene.",
    "p": "Vidrio."
   },
   {
    "n": "KEYA",
-   "q": "Calentadores",
-   "etapa": 0,
-   "fecha": "Sin guías",
-   "sem": "at",
-   "e": "Mexda espera su calentador de 6 kW.",
-   "p": "Guías y packing list."
+   "q": "Calentadores (18 cajas)",
+   "etapa": 3,
+   "fecha": "Enviados 29 dic",
+   "sem": "ok",
+   "e": "Envió hoy los calentadores a Eric.",
+   "p": "Confirmar entrega en bodega."
   },
   {
    "n": "Yuda",
    "q": "Accesorios (3 cajas)",
-   "etapa": 1,
-   "fecha": "Envío sin confirmar",
-   "sem": "at",
-   "e": "Sin confirmación de envío.",
-   "p": "Confirmar envío."
+   "etapa": 3,
+   "fecha": "En bodega",
+   "sem": "ok",
+   "e": "Ya en la bodega de Eric.",
+   "p": "Nada."
   },
   {
    "n": "Sombreros (Tianjin)",
    "q": "2 cajas",
-   "etapa": 1,
-   "fecha": "Listos",
-   "sem": "at",
-   "e": "Sin novedad.",
-   "p": "Costo de paquetería a Shenzhen."
+   "etapa": 3,
+   "fecha": "En bodega",
+   "sem": "ok",
+   "e": "Ya en la bodega de Eric.",
+   "p": "Nada."
   },
   {
-   "n": "Sipher · segundo envío",
-   "q": "4 saunas nuevas",
+   "n": "Sipher · segunda entrega",
+   "q": "4 saunas nuevas (3 con cliente)",
    "etapa": 0,
-   "fecha": "~15 días al arrancar",
+   "fecha": "Sin fecha",
    "sem": "ap",
-   "e": "Carga compartida (LCL). Rafa dijo que el anticipo ya está pagado.",
-   "p": "Comprobante y orden de compra."
+   "e": "Mandó cotización nueva; Rafa la negocia.",
+   "p": "Cotización, comprobante del anticipo y orden de compra."
   },
   {
-   "n": "Alphasauna · segundo envío",
+   "n": "Alphasauna · segunda entrega",
    "q": "1 sauna exterior",
    "etapa": 0,
    "fecha": "Sin fecha",
    "sem": "ap",
-   "e": "Atrasada por el marco de aluminio; probable, sin decidir.",
+   "e": "Espera el OK al diseño final; podría cancelarse.",
    "p": "Decisión de Rafa."
   },
   {
    "n": "Smartmak",
    "q": "3 saunas",
    "etapa": 0,
-   "fecha": "Febrero, sin embarque",
+   "fecha": "Fin de febrero",
    "sem": "ap",
-   "e": "Se terminan en febrero.",
+   "e": "Segunda entrega.",
    "p": "Calentador y control."
   }
  ],
  "riesgos": [
   {
    "t": "19 calentadores HUUM sin pedir",
-   "d": "13 del primer contenedor, 5 del segundo envío y 1 de Smartmak. Una cabina sin calentador no se puede entregar; 14 de las 17 vendidas llevan HUUM. Se prepara cotización con un proveedor en Estados Unidos."
+   "d": "Las cabinas HUUM no se entregan sin ellos; 16 de las 20 saunas con cliente llevan HUUM."
+  },
+  {
+   "t": "Reserva del barco del 10 ene",
+   "d": "Solo quedan 30 y 31 dic hábiles en China antes del feriado."
+  },
+  {
+   "t": "KH y Sansheng al límite",
+   "d": "KH lista el 3 ene y Sansheng llega el 1 ene, justo en el límite para ese barco."
+  },
+  {
+   "t": "Las 20 no caben en un 40HQ",
+   "d": "Según la simulación de Eric. En un 45HQ es posible pero justo; falta que Eric lo valide."
+  },
+  {
+   "t": "Certificado de la madera de Alphasauna",
+   "d": "Obligatorio; sin él la aduana puede detener la carga."
   },
   {
    "t": "Plan de instalación",
-   "d": "Empieza el 2 feb y supone equipos a finales de enero; hay que recorrerlo."
+   "d": "Arranca el 2 feb, antes de cualquier llegada estimada a Toluca; hay que recorrerlo."
   },
   {
-   "t": "KH y Sansheng después del 31 dic",
-   "d": "KH se recoge el 3 ene y Sansheng se estima el 1 ene. Sansheng trae la única 05 HUUM."
-  },
-  {
-   "t": "Espacio en el contenedor",
-   "d": "AMHUS, Bropool, KH, Hachillspa y Mexda ocupan 10.84 de 12 m (cálculo de Eric, 22 dic). Las 7 de Sipher, Alphasauna y Sansheng quizá no quepan."
-  },
-  {
-   "t": "NOM de calentadores",
-   "d": "Eric dice que cada modelo la necesita, de 2 a 3 semanas."
-  },
-  {
-   "t": "Facturas detenidas",
-   "d": "Falta que Eric confirme la dirección de ORCHICANNA para las facturas de las fábricas."
+   "t": "NOM y facturas",
+   "d": "NOM por modelo de calentador (2 a 3 semanas). Falta la dirección de ORCHICANNA para las facturas."
   }
  ],
  "ct": {
   "cbm": 76.0,
-  "largo": 11.9,
+  "largo": 12.032,
+  "conts": {
+   "40": {
+    "cbm": 76.0,
+    "largo": 12.032
+   },
+   "45": {
+    "cbm": 86.0,
+    "largo": 13.556
+   }
+  },
+  "sinA": [
+   "Sansheng"
+  ],
   "fabs": [
    {
     "n": "AMHUS",
     "c": "#2f6ea8",
     "st": "bodega",
-    "med": "est",
+    "med": "real",
     "cajas": [
      [
-      "Interior 2-3P",
-      0.65,
-      2.72
+      "Exterior (2 cajas acostadas y apiladas)",
+      1.801,
+      6.13
      ],
      [
-      "Interior 2-3P",
-      0.65,
-      2.72
+      "Interior",
+      0.616,
+      3.33
      ],
      [
-      "Exterior",
-      0.75,
-      3.71
+      "3 cajas chicas",
+      0.0,
+      0.44
      ]
-    ]
+    ],
+    "s": 3
    },
    {
     "n": "Bropool",
@@ -268,57 +280,88 @@
     "med": "real",
     "cajas": [
      [
-      "IS-1P",
-      0.68,
-      1.99
+      "Caja 1",
+      0.643,
+      2.01
      ],
      [
-      "IS-4-5P",
-      0.6,
-      2.5
+      "Caja 2",
+      0.573,
+      2.51
      ],
      [
-      "OS-2-3P exterior",
-      0.68,
-      3.31
+      "Caja 3",
+      0.649,
+      3.34
      ]
-    ]
+    ],
+    "s": 3
    },
    {
     "n": "Hachillspa",
     "c": "#d9a21b",
     "st": "bodega",
-    "med": "est",
+    "med": "real",
     "cajas": [
      [
-      "ID16M interior",
-      0.65,
-      2.72
+      "Interior",
+      0.512,
+      2.47
      ],
      [
-      "CBN25L exterior",
-      0.75,
-      3.71
+      "Exterior",
+      0.76,
+      4.26
      ]
-    ]
+    ],
+    "s": 2
    },
    {
     "n": "Mexda",
     "c": "#9aa1ab",
-    "st": "firme",
-    "med": "est",
+    "st": "tent",
+    "med": "real",
     "cajas": [
      [
-      "1P",
-      0.6,
-      1.72
+      "1P (2 cajas)",
+      1.441,
+      4.52
+     ]
+    ],
+    "s": 2
+   },
+   {
+    "n": "Sipher",
+    "c": "#e05c45",
+    "st": "tent",
+    "med": "real",
+    "cajas": [
+     [
+      "Caja 1",
+      0.64,
+      3.12
      ],
      [
-      "1P",
-      0.6,
-      1.72
+      "Caja 2",
+      0.578,
+      2.41
      ]
-    ]
+    ],
+    "s": 2
+   },
+   {
+    "n": "Alphasauna",
+    "c": "#3d4450",
+    "st": "tent",
+    "med": "real",
+    "cajas": [
+     [
+      "Interior (2 cajas)",
+      1.138,
+      5.4
+     ]
+    ],
+    "s": 2
    },
    {
     "n": "KH",
@@ -327,118 +370,70 @@
     "med": "real",
     "cajas": [
      [
+      "Interior (2 cajas)",
+      1.176,
+      3.79
+     ],
+     [
       "Exterior",
-      0.85,
-      3.93
-     ],
-     [
-      "Interior",
-      0.9,
-      2.48
-     ],
-     [
-      "Interior",
-      0.9,
-      2.48
+      0.711,
+      3.51
      ]
-    ]
+    ],
+    "s": 3
    },
    {
     "n": "Sansheng",
     "c": "#7fb48f",
     "st": "tent",
-    "med": "est",
+    "med": "real",
     "cajas": [
      [
-      "2-3P",
-      0.65,
-      2.72
+      "Caja 1",
+      0.73,
+      3.2
      ],
      [
-      "4-5P",
-      0.7,
-      3.23
+      "Caja 2",
+      0.777,
+      3.49
      ],
      [
-      "Exterior",
-      0.75,
-      3.71
+      "Caja 3",
+      0.853,
+      4.5
      ]
-    ]
-   },
-   {
-    "n": "Alphasauna",
-    "c": "#3d4450",
-    "st": "tent",
-    "med": "est",
-    "cajas": [
-     [
-      "Interior",
-      0.65,
-      2.72
-     ],
-     [
-      "Interior",
-      0.65,
-      2.72
-     ]
-    ]
-   },
-   {
-    "n": "Sipher",
-    "c": "#e05c45",
-    "st": "tent",
-    "med": "est",
-    "cajas": [
-     [
-      "2-3P",
-      0.65,
-      2.72
-     ],
-     [
-      "HUUM 005 exterior",
-      0.75,
-      3.71
-     ]
-    ]
+    ],
+    "s": 3
    },
    {
     "n": "Accesorios",
     "c": "#c9ced6",
-    "st": "firme",
+    "st": "bodega",
     "med": "est",
     "acc": 1,
     "cajas": [
      [
-      "8 calentadores Toule",
+      "KEYA, 18 cajas chicas",
       0,
-      0.69
+      1.2
      ],
      [
-      "12 bultos de piedra",
+      "Yuda y gorros, 5 cajas chicas",
       0,
-      0.29
-     ],
-     [
-      "200 sombreros",
-      0,
-      0.38
+      0.4
      ]
     ]
    }
   ],
-  "nota": "Solo el primer contenedor (20 saunas). Medidas reales de Bropool y KH; las demás, estimadas. Eric midió 10.84 m para AMHUS, Bropool, KH, Hachillspa y Mexda.",
-  "sinA": [
-   "KH",
-   "Sansheng"
-  ]
+  "nota": "Medidas reales por caja (tabla de Eric, 29 dic). En largo, el total sin Sansheng es el de la simulación de Eric (11.24 de 12.03 m en 40HQ); el reparto por fábrica es aproximado. El volumen de accesorios es estimado. El 45HQ (13.56 m) falta que Eric lo valide."
  },
  "gantt": {
   "ini": "2026-12-18",
-  "finE": "2027-01-10",
-  "finT": "2027-02-24",
-  "hoy": "2026-12-28",
-  "lim": "2026-12-31",
+  "finE": "2027-01-12",
+  "finT": "2027-02-20",
+  "hoy": "2026-12-29",
+  "lim": "2027-01-03",
   "etd": "2027-01-07",
   "eta": [
    "2027-01-30",
@@ -449,45 +444,64 @@
     "n": "AMHUS",
     "lote": 1,
     "st": "bodega",
-    "f": "2026-12-28",
-    "b": "2026-12-28",
-    "bt": "ya en bodega (fecha por aclarar)",
+    "f": "2026-12-29",
+    "b": "2026-12-29",
+    "bt": "ya en bodega",
     "x": "En bodega de Eric."
    },
    {
     "n": "Bropool",
     "lote": 1,
     "st": "bodega",
-    "f": "2026-12-28",
-    "b": "2026-12-28",
-    "x": "En bodega desde el 28 dic."
+    "f": "2026-12-29",
+    "b": "2026-12-29",
+    "bt": "ya en bodega",
+    "x": "En bodega de Eric."
    },
    {
     "n": "Hachillspa",
     "lote": 1,
     "st": "bodega",
-    "f": "2026-12-28",
-    "b": "2026-12-28",
+    "f": "2026-12-29",
+    "b": "2026-12-29",
     "bt": "ya en bodega",
-    "x": "Faltan manijas y el marco de la exterior."
+    "x": "En bodega de Eric."
    },
    {
     "n": "Mexda",
     "lote": 1,
-    "st": "firme",
+    "st": "tent",
     "f": "2026-12-30",
     "b": "2026-12-31",
-    "bt": "recolección 30 dic",
-    "x": "Falta guía del calentador de KEYA."
+    "bt": "prevista 30 dic, sin reconfirmar",
+    "x": "Saldo pendiente; calentador de KEYA sin confirmar."
    },
    {
     "n": "Sipher",
     "lote": 1,
     "st": "tent",
-    "f": "2026-12-29",
+    "f": "2026-12-30",
     "b": "2026-12-31",
-    "bt": "lista 29, recolección por confirmar el 31",
-    "x": "En riesgo por espacio."
+    "bt": "recolección 30 dic",
+    "x": "Según Eric."
+   },
+   {
+    "n": "Alphasauna",
+    "lote": 1,
+    "st": "tent",
+    "f": "2026-12-30",
+    "b": "2026-12-31",
+    "bt": "recolección 30 dic",
+    "x": "Falta el certificado de la madera."
+   },
+   {
+    "n": "Sansheng",
+    "lote": 1,
+    "st": "tent",
+    "f": "2026-12-31",
+    "b": "2027-01-01",
+    "bt": "llega 1 ene",
+    "x": "Quizá no quepa en un 40HQ."
    },
    {
     "n": "KH",
@@ -495,215 +509,212 @@
     "st": "tent",
     "f": "2027-01-03",
     "b": "2027-01-04",
-    "bt": "recolección 3 ene",
-    "x": "Cambio de vidrio; se pidió adelantarla."
+    "bt": "lista 3 ene",
+    "x": "Al límite para el barco del 10 ene."
    },
    {
-    "n": "Alphasauna",
-    "lote": 1,
-    "st": "tent",
-    "f": null,
-    "b": null,
-    "nota": "Empacadas; sin fecha hasta resolver el pago",
-    "x": "2 interiores."
-   },
-   {
-    "n": "Sansheng",
-    "lote": 1,
-    "st": "tent",
-    "f": "2027-01-01",
-    "b": "2027-01-02",
-    "nota": null,
-    "x": "Pago confirmado; faltan medidas finales.",
-    "bt": "estimada 1 ene"
-   },
-   {
-    "n": "Sipher · segundo envío",
+    "n": "Segunda entrega",
     "lote": 2,
     "st": "aparte",
     "f": null,
     "b": null,
-    "nota": "Segundo envío (LCL), sin fecha",
-    "x": "4 nuevas; anticipo pagado según Rafa, falta comprobante y orden."
-   },
-   {
-    "n": "Alphasauna · segundo envío",
-    "lote": 2,
-    "st": "aparte",
-    "f": null,
-    "b": null,
-    "nota": "Probable segundo envío, sin decidir",
-    "x": "1 exterior."
-   },
-   {
-    "n": "Smartmak",
-    "lote": 3,
-    "st": "aparte",
-    "f": null,
-    "b": null,
-    "nota": "Febrero, sin fecha de embarque",
-    "x": "3 saunas."
+    "nota": "8 saunas (Sipher, Alphasauna y Smartmak); mediados de abril, sin embarque",
+    "x": ""
    }
   ],
   "barcos": [
    {
-    "k": "A",
-    "sale": "2027-01-07",
-    "saleTxt": "7 ene",
-    "llega": "2027-01-30",
-    "llegaTxt": "30 ene, por reconfirmar",
-    "reconf": 1,
-    "saunas": 14,
-    "nota": "sin KH ni Sansheng",
-    "cli": "11 de 17; esperan 6",
-    "x": "Depende de que Sipher, Mexda y Alphasauna entreguen antes del 31 dic."
+    "k": "Propuesta de Eric · urgente",
+    "g": "Barco 10 ene",
+    "sale": "2027-01-10",
+    "saleTxt": "10 ene",
+    "llega": "2027-02-03",
+    "llegaTxt": "~3 feb (24 días; puede haber retrasos)",
+    "saunas": "20 si caben",
+    "nota": "límite de carga por confirmar, cerca del 3 ene",
+    "toluca": "13 al 19 feb"
    },
    {
-    "k": "B",
+    "k": "Otra fecha",
+    "g": "Barco 15 ene",
     "sale": "2027-01-15",
     "saleTxt": "15 ene",
     "llega": "2027-02-14",
-    "llegaTxt": "14 feb",
-    "saunas": 20,
-    "nota": "si caben",
-    "cli": "16 de 17"
+    "llegaTxt": "14 feb, estimado",
+    "saunas": "20 si caben",
+    "nota": ""
    },
    {
-    "k": "C",
+    "k": "Alternativa",
+    "g": "Barco 21 ene",
     "sale": "2027-01-21",
     "saleTxt": "21 ene",
     "llega": "2027-02-13",
-    "llegaTxt": "13 feb, un día antes que B y con más margen",
-    "saunas": 20,
-    "nota": "si caben · propuesta de operaciones, sin decidir",
-    "cli": "16 de 17"
+    "llegaTxt": "13 feb, estimado",
+    "saunas": "20 si caben",
+    "nota": "",
+    "toluca": "23 feb al 2 mar"
    }
-  ]
+  ],
+  "limTxt": "Límite aprox. barco 10 ene, por confirmar"
  },
- "leido": "2026-12-28",
- "seguras": 10,
+ "leido": "2026-12-29",
+ "seguras": 8,
  "lote1": 20,
  "lotes": [
   {
-   "n": "Primer contenedor",
-   "nota": "8 ya en bodega de Eric; barco por elegir",
-   "seg": 10,
-   "rie": 10
+   "n": "Primera entrega",
+   "nota": "16 con cliente, 4 libres; 8 ya en bodega de Eric",
+   "seg": 8,
+   "rie": 12
   },
   {
-   "n": "Segundo envío",
-   "nota": "Carga compartida (LCL), sin fecha ni reserva",
+   "n": "Segunda entrega",
+   "nota": "5 de Sipher y Alphasauna + 3 de Smartmak; mediados de abril, sin embarque",
    "seg": 0,
-   "rie": 5
-  },
-  {
-   "n": "Smartmak",
-   "nota": "Se terminan en febrero, sin embarque",
-   "seg": 0,
-   "rie": 3
+   "rie": 8
   }
  ],
- "invNota": "28 pedidas, 17 vendidas, 11 libres; ninguna ha llegado a México. El ERP marca 24 por llegar, que cuadra con lo que tiene orden de compra (faltan las 4 nuevas de Sipher, sin orden). MF One: 16 por llegar, 30 en bodega, 10 comprometidas, 36 libres. MF TWO Negro: 2 por llegar y 3 comprometidas (falta 1).",
+ "invNota": "28 saunas pedidas: 20 con cliente y 8 libres (3 ventas nuevas en el ERP). Verde: ya en bodega de Eric. Amarillo: por llegar a bodega o en riesgo. MF One (28 dic): 16 por llegar, 30 en bodega, 10 comprometidas, 36 libres. MF TWO Negro: 2 por llegar y 3 comprometidas (falta 1).",
  "importador": {
   "n": "ORCHICANNA",
-  "d": "falta que Eric confirme su dirección para las facturas"
+  "d": "sigue pendiente la dirección que Eric debe confirmar para las facturas"
  },
  "enBodega": 8,
- "leadBarco": "No hay barco reservado: Rafa debe elegir entre tres opciones (operaciones propone el 21 ene). 19 calentadores HUUM siguen sin pedirse.",
+ "leadBarco": "No hay barco reservado ni contenedor elegido. Eric propone el barco del 10 ene y urge: necesita documentos antes del feriado en China (1 al 3 ene).",
  "barcos": [
   {
-   "k": "A",
-   "sale": "2027-01-07",
-   "saleTxt": "7 ene",
-   "llega": "2027-01-30",
-   "llegaTxt": "30 ene, por reconfirmar",
-   "reconf": 1,
-   "saunas": 14,
-   "nota": "sin KH ni Sansheng",
-   "cli": "11 de 17; esperan 6",
-   "x": "Depende de que Sipher, Mexda y Alphasauna entreguen antes del 31 dic."
+   "k": "Propuesta de Eric · urgente",
+   "g": "Barco 10 ene",
+   "sale": "2027-01-10",
+   "saleTxt": "10 ene",
+   "llega": "2027-02-03",
+   "llegaTxt": "~3 feb (24 días; puede haber retrasos)",
+   "saunas": "20 si caben",
+   "nota": "límite de carga por confirmar, cerca del 3 ene",
+   "toluca": "13 al 19 feb"
   },
   {
-   "k": "B",
+   "k": "Otra fecha",
+   "g": "Barco 15 ene",
    "sale": "2027-01-15",
    "saleTxt": "15 ene",
    "llega": "2027-02-14",
-   "llegaTxt": "14 feb",
-   "saunas": 20,
-   "nota": "si caben",
-   "cli": "16 de 17"
+   "llegaTxt": "14 feb, estimado",
+   "saunas": "20 si caben",
+   "nota": ""
   },
   {
-   "k": "C",
+   "k": "Alternativa",
+   "g": "Barco 21 ene",
    "sale": "2027-01-21",
    "saleTxt": "21 ene",
    "llega": "2027-02-13",
-   "llegaTxt": "13 feb, un día antes que B y con más margen",
-   "saunas": 20,
-   "nota": "si caben · propuesta de operaciones, sin decidir",
-   "cli": "16 de 17"
+   "llegaTxt": "13 feb, estimado",
+   "saunas": "20 si caben",
+   "nota": "",
+   "toluca": "23 feb al 2 mar"
   }
  ],
- "barcoNota": "Llegadas estimadas al puerto de Lázaro Cárdenas; falta sumar aduana y traslado a Toluca. No son fechas para prometer. El límite del 31 dic en bodega aplica solo a la opción A. Operaciones propone la C con los calentadores HUUM por Estados Unidos en un solo cruce (primeros juegos completos en Toluca en la segunda mitad de febrero, estimado); Rafa no lo ha decidido. Si sale la A, 9 de sus 14 cabinas esperarían calentador en Toluca.",
- "modelos": [
-  {
-   "n": "01 HUUM",
-   "c": 5,
-   "s": 2,
-   "r": 2,
-   "x": "Falta 1",
-   "bad": 1
-  },
-  {
-   "n": "03 HUUM",
-   "c": 4,
-   "s": 2,
-   "r": 2,
-   "x": "Alcanza si van todas"
-  },
-  {
-   "n": "03 HUUM Exterior",
-   "c": 2,
-   "s": 1,
-   "r": 1,
-   "x": "Alcanza si van todas"
-  },
-  {
-   "n": "05 HUUM Exterior",
-   "c": 2,
-   "s": 1,
-   "r": 1,
-   "x": "Alcanza si van todas"
-  },
-  {
-   "n": "05 HUUM",
-   "c": 1,
-   "s": 0,
-   "r": 1,
-   "x": "En riesgo, única pedida",
-   "bad": 1
-  },
-  {
-   "n": "03 Essentials Exterior",
-   "c": 1,
-   "s": 0,
-   "r": 1,
-   "x": "En riesgo; la otra es de Smartmak",
-   "bad": 1
-  },
-  {
-   "n": "03 Essentials",
-   "c": 1,
-   "s": 1,
-   "r": 2,
-   "x": "Cubierto, sobran 2"
-  },
-  {
-   "n": "05 Essentials",
-   "c": 1,
-   "s": 1,
-   "r": 0,
-   "x": "Cubierto"
-  }
- ]
+ "barcoNota": "Ninguno reservado ni decidido. Llegadas estimadas al puerto de Lázaro Cárdenas; las fechas en Toluca son estimadas y no para prometer. La segunda entrega llegaría a mediados de abril.",
+ "modelos": {
+  "cols": [
+   "Modelo",
+   "Con cliente",
+   "En 1a entrega",
+   "En 2a entrega",
+   "Libres 1a",
+   "Libres 2a"
+  ],
+  "rows": [
+   [
+    "01 HUUM",
+    "6",
+    "4",
+    "2",
+    "0",
+    "0"
+   ],
+   [
+    "03 HUUM",
+    "4",
+    "4",
+    "0",
+    "0",
+    "2"
+   ],
+   [
+    "03 HUUM Exterior",
+    "2",
+    "2",
+    "0",
+    "0",
+    "1"
+   ],
+   [
+    "05 HUUM",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "05 HUUM Exterior",
+    "3",
+    "2",
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "01 Essentials",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "03 Essentials",
+    "1",
+    "1",
+    "0",
+    "2",
+    "1"
+   ],
+   [
+    "03 Essentials Exterior",
+    "2",
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "05 Essentials",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "05 Essentials Exterior",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "Total",
+    "20",
+    "16",
+    "4",
+    "4",
+    "4"
+   ]
+  ]
+ }
 }
