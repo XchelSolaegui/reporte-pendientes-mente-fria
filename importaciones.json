@@ -10,9 +10,9 @@
    "c": "done"
   },
   {
-   "f": "30 dic",
-   "t": "Hoy",
-   "s": "Mexda, Sipher y Alphasauna con recolección prevista hoy, sin confirmar. Eric espera respuesta del barco del 11 ene el 31.",
+   "f": "31 dic",
+   "t": "Sin confirmar",
+   "s": "Al 31 dic, 5:51 PM: sin confirmar la respuesta del barco del 11 ene, el apilado de AMHUS, las recolecciones del 30 de Mexda, Sipher y Alphasauna y los documentos de Sansheng. Con el feriado, las respuestas podrían llegar hasta el 4 ene.",
    "c": "now"
   },
   {
@@ -108,7 +108,7 @@
    "etapa": 2,
    "fecha": "Recolección 30 dic",
    "sem": "at",
-   "e": "Saldo pagado y calentador recibido. Recolección prevista hoy, sin confirmar.",
+   "e": "Saldo pagado y calentador recibido. Recolección prevista el 30 dic, sin confirmar.",
    "p": "La 01 Essentials espera en fábrica (segunda entrega)."
   },
   {
@@ -117,7 +117,7 @@
    "etapa": 2,
    "fecha": "Recolección 30 dic",
    "sem": "at",
-   "e": "Recolección prevista hoy según Eric, sin confirmar.",
+   "e": "Recolección prevista el 30 dic según Eric, sin confirmar.",
    "p": "Confirmar la recolección."
   },
   {
@@ -135,7 +135,7 @@
    "etapa": 1,
    "fecha": "Llega 1 ene",
    "sem": "rg",
-   "e": "Entrega documentos a la aduana china el 31 dic.",
+   "e": "Debía entregar documentos a la aduana china el 31 dic; sin confirmar.",
    "p": "Llega cerca del límite del 3 ene."
   },
   {
@@ -230,7 +230,7 @@
   },
   {
    "t": "Barco sin reserva",
-   "d": "Los del 7 y 10 ene están llenos; el del 11 se confirma el 31 dic."
+   "d": "Los del 7 y 10 ene están llenos; la respuesta del 11, esperada el 31 dic, sigue sin confirmar."
   },
   {
    "t": "Plan de instalación",
@@ -443,7 +443,7 @@
   "ini": "2026-12-18",
   "finE": "2027-01-12",
   "finT": "2027-02-20",
-  "hoy": "2026-12-30",
+  "hoy": "2026-12-31",
   "lim": "2027-01-03",
   "etd": "2027-01-11",
   "eta": [
@@ -512,7 +512,7 @@
     "f": "2026-12-31",
     "b": "2027-01-01",
     "bt": "llega 1 ene",
-    "x": "Documentos a la aduana china el 31."
+    "x": "Documentos a la aduana el 31, sin confirmar."
    },
    {
     "n": "KH",
@@ -542,7 +542,7 @@
     "llega": "2027-02-05",
     "llegaTxt": "~5 feb (25 días)",
     "saunas": "18 en un 40HQ",
-    "nota": "Eric pidió lugar; le contestan el 31 dic",
+    "nota": "Eric pidió lugar; respuesta esperada el 31 dic, sin confirmar",
     "toluca": "desde el 15 feb"
    },
    {
@@ -582,7 +582,7 @@
   "d": "confirmado como importador; sus datos ya se enviaron a las fábricas"
  },
  "enBodega": 8,
- "leadBarco": "Los barcos del 7 y del 10 ene están llenos. Eric pidió lugar en el del 11 ene (le contestan el 31); el respaldo es el del 21. No hay reserva. Todo debe estar en la bodega de Eric el 3 ene.",
+ "leadBarco": "Los barcos del 7 y del 10 ene están llenos. Eric pidió lugar en el del 11 ene; la respuesta, esperada el 31, sigue sin confirmar. El respaldo es el del 21. No hay reserva. Todo debe estar en la bodega de Eric el 3 ene.",
  "barcos": [
   {
    "k": "Por confirmar",
@@ -592,7 +592,7 @@
    "llega": "2027-02-05",
    "llegaTxt": "~5 feb (25 días)",
    "saunas": "18 en un 40HQ",
-   "nota": "Eric pidió lugar; le contestan el 31 dic",
+   "nota": "Eric pidió lugar; respuesta esperada el 31 dic, sin confirmar",
    "toluca": "desde el 15 feb"
   },
   {
